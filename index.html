@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0d0b">
+<title>Joc de la Pastanaga</title>
+<style>
+:root{--bg:#0f0d0b;--card:#1b1714;--card2:#231d19;--line:#2e2621;--txt:#f6f0ea;--mut:#a8998d;--or:#ff7a1a;--or2:#ffb067;--ok:#3ecf6e;--bad:#ff5252;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:20;background:#0f0d0bf0;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px}
+header h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.01em}
+header .demo{margin-left:auto;font-size:11px;padding:3px 8px;border-radius:99px;background:#3a2a12;color:var(--or2)}
+main{max-width:620px;margin:0 auto;padding:16px}
+main.wide{max-width:960px}
+h2{margin:.1em 0 .2em;font-size:24px;line-height:1.2}
+h3{margin:0 0 10px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700;margin-bottom:6px}
+.muted{color:var(--mut)} .small{font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card2);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:28px;line-height:1.1}
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:800;padding:6px 12px;border-radius:99px;font-size:14px}
+.badge.ok{background:#173a24;color:var(--ok)} .badge.bad{background:#3e1717;color:var(--bad)} .badge.wait{background:#3a2a12;color:var(--or2)}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:700;vertical-align:middle}
+.pill.ok{background:#173a24;color:var(--ok)} .pill.bad{background:#3e1717;color:var(--bad)}
+.hero{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.target{background:linear-gradient(135deg,#ff7a1a22,#1b1714 60%);border-color:#ff7a1a66}
+.target h2{font-size:30px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips span{background:var(--card2);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:15px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--txt);font:inherit;font-weight:700;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{transform:scale(.98)} .btn:disabled{opacity:.5}
+.btn.primary{background:var(--or);border-color:var(--or);color:#1a0d02}
+.btn.danger{background:#5a1a1a;border-color:#7a2323;color:#ffd6d6}
+.btn.big{width:100%;min-height:58px;font-size:18px}
+.btn.block{width:100%}
+.btn.sm{min-height:34px;padding:6px 10px;font-size:13px;border-radius:10px}
+.actions{display:grid;gap:10px;margin-bottom:14px}
+input,select,textarea{width:100%;font:inherit;color:var(--txt);background:#110e0c;border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}
+input:focus,textarea:focus{border-color:var(--or)}
+textarea{min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.pin{font-size:30px;text-align:center;letter-spacing:.35em;font-weight:800}
+.form{display:grid;gap:10px}
+.form3{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:640px){.form3{grid-template-columns:2fr 1.3fr .7fr auto}}
+.codebox{font-size:40px;font-weight:900;letter-spacing:.3em;text-align:center;padding:10px;border-radius:12px;background:#110e0c;cursor:pointer;user-select:none;transition:filter .2s}
+.codebox.blur{filter:blur(12px)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.rank{font-weight:800;color:var(--or2);width:28px}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{padding:10px 0;border-bottom:1px solid var(--line)} .feed li:last-child{border:0}
+.bar{height:10px;background:#3e1717;border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.winner{text-align:center;background:linear-gradient(135deg,#ffb06733,#1b1714);border-color:var(--or2)}
+.winner .big{font-size:48px}
+.prow{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.prow-main{min-width:200px;flex:1}
+.prow-btns{display:flex;gap:6px;flex-wrap:wrap}
+.tgt{display:none} .show-targets .tgt{display:block}
+code{background:#110e0c;padding:1px 6px;border-radius:6px;color:var(--or2)}
+.ev{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ev.rev{opacity:.45;text-decoration:line-through}
+.ok-t{color:var(--ok)} .bad-t{color:var(--bad)}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:#151210f2;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{flex:1;text-align:center;padding:9px 0 11px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:600}
+nav.tabs a span{display:block;font-size:22px;line-height:1.2}
+nav.tabs a.on{color:var(--or)}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@media(min-width:640px){.modal{align-items:center}.sheet{border-radius:20px}}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.merr{color:var(--bad);font-weight:600;min-height:1.2em;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2b231d;border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1} #toast.err{border-color:var(--bad)}
+details summary{cursor:pointer;font-weight:700}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<header><h1>🥕 Joc de la Pastanaga</h1><span class="demo" id="modeTag" hidden>MODE PROVA</span></header>
+<main id="app"></main>
+<nav class="tabs">
+  <a href="#/" data-r="/"><span>🎯</span>Jugar</a>
+  <a href="#/stats" data-r="/stats"><span>📊</span>Estadístiques</a>
+  <a href="#/admin" data-r="/admin"><span>🛠️</span>Admin</a>
+</nav>
+<div class="modal" id="modal"></div>
+<div id="toast"></div>
+
+<!-- ============================================================
+     PER PASSAR A SUPABASE: descomenta aquestes dues línies.
+     api-supabase.js defineix window.API i substitueix el mode local.
+     ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="api-supabase.js"></script>
+
+<script>
+/* =====================================================================
+   UTILITATS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function rnd(n){ const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
+function randDigits(n){ let s=''; for(let i=0;i<n;i++) s+=rnd(10); return s; }
+function randToken(n=16){ const c='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s=''; for(let i=0;i<n;i++) s+=c[rnd(c.length)]; return s; }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const toMs = ts => typeof ts === 'number' ? ts : Date.parse(ts);
+function ago(ts){
+  const s = Math.max(0, Math.floor((Date.now()-toMs(ts))/1000));
+  if (s < 60) return 'ara mateix';
+  const m = Math.floor(s/60); if (m < 60) return `fa ${m} min`;
+  const h = Math.floor(m/60); if (h < 24) return `fa ${h} h`;
+  const d = Math.floor(h/24); return `fa ${d} dia${d>1?'s':''}`;
+}
+function toast(msg, err=false){ const t=$('#toast'); t.textContent=msg; t.className='show'+(err?' err':''); clearTimeout(t._h); t._h=setTimeout(()=>t.className='',2600); }
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast('📋 Copiat!');
+}
+
+/* =====================================================================
+   API LOCAL (localStorage) — mateixa interfície que api-supabase.js
+   Tota la lògica del joc viu aquí; a Supabase viu a schema.sql.
+   ===================================================================== */
+const LocalAPI = (() => {
+  const LS = 'pastanaga_db_v1';
+  const MAX = 200;
+  const empty = () => ({ status:'setup', winnerId:null, adminPassword:'pastanaga', players:[], events:[] });
+  const load = () => { try { return JSON.parse(localStorage.getItem(LS)); } catch { return null; } };
+  const save = s => localStorage.setItem(LS, JSON.stringify(s));
+  const fail = (m, persist=false) => { const e = new Error(m); e.persist = persist; throw e; };
+  function tx(fn){ const s = load() || empty(); let r; try { r = fn(s); } catch(e){ if (e.persist) save(s); throw e; } save(s); return r; }
+  const read = fn => fn(load() || empty());
+
+  const byId = (s,id) => s.players.find(p => p.id === id);
+  const alive = s => s.players.filter(p => p.alive);
+  const hunterOf = (s,id) => s.players.find(p => p.alive && p.targetId === id && p.id !== id);
+  const pub = p => p ? { name:p.name, house:p.house, age:p.age } : null;
+  const checkAdmin = (s,pw) => { if (pw !== s.adminPassword) fail("Contrasenya d'admin incorrecta"); };
+  const evId = () => Date.now()*1000 + rnd(1000);
+
+  function newPlayer(s, {name, house, age}){
+    name = String(name||'').trim(); if (!name) fail('Falta el nom');
+    let pin; do { pin = randDigits(6); } while (s.players.some(p => p.pin === pin));
+    return { id: randToken(10), name, house: String(house||'').trim() || 'Sense casa',
+      age: age === '' || age == null || isNaN(+age) ? null : +age,
+      token: randToken(20), pin, deathCode: randDigits(3),
+      alive: true, targetId: null, kills: 0, killedBy: null, deathReason: null, diedAt: null,
+      failCount: 0, lockUntil: 0, createdAt: Date.now() };
+  }
+  // Insereix p dins del cicle just després d'un "caçador" (h -> p -> antic objectiu de h)
+  function insertInCycle(s, p, preferredHunterId){
+    const a = alive(s).filter(x => x.id !== p.id);
+    if (!a.length) { p.targetId = null; return; }
+    let h = preferredHunterId && byId(s, preferredHunterId);
+    if (!h || !h.alive || h.id === p.id) h = a[rnd(a.length)];
+    if (!h.targetId) h.targetId = h.id;
+    p.targetId = h.targetId; h.targetId = p.id;
+  }
+  // ⭐ Sorteig: barreja i crea UN ÚNIC cicle hamiltonià: j[i] -> j[(i+1) % N]
+  function startGame(s){
+    if (s.players.length < 3) fail('Calen almenys 3 jugadors per començar');
+    s.players.forEach(p => Object.assign(p, { alive:true, kills:0, killedBy:null, deathReason:null, diedAt:null, failCount:0, lockUntil:0, deathCode: randDigits(3) }));
+    const arr = shuffle([...s.players]);
+    arr.forEach((p,i) => p.targetId = arr[(i+1) % arr.length].id);
+    s.status = 'running'; s.winnerId = null;
+    s.events = [{ id: evId(), type:'start', ts: Date.now() }];
+  }
+  function checkEnd(s){
+    const a = alive(s);
+    if (s.status === 'running' && a.length <= 1){
+      s.status = 'finished'; s.winnerId = a[0]?.id || null;
+      if (a[0]) a[0].targetId = null;
+      s.events.push({ id: evId(), type:'win', killerId: s.winnerId, ts: Date.now() });
+    }
+  }
+  // ⭐ Mort: A mata B -> objectiu de B passa a A
+  function kill(s, k, v, how){
+    if (s.status !== 'running') fail('El joc no està en marxa');
+    if (!k?.alive || !v?.alive) fail('Jugador no vàlid');
+    if (k.targetId !== v.id) fail('Aquest jugador no és el teu objectiu');
+    k.targetId = v.targetId; k.kills++;
+    Object.assign(v, { targetId:null, alive:false, killedBy:k.id, deathReason:'kill', diedAt:Date.now() });
+    s.events.push({ id: evId(), type:'kill', how, killerId:k.id, victimId:v.id, ts: Date.now() });
+    checkEnd(s);
+  }
+  function reopenIfFinished(s){
+    if (s.status === 'finished'){
+      const w = byId(s, s.winnerId); if (w) w.targetId = w.id;
+      s.status = 'running'; s.winnerId = null;
+      s.events.forEach(e => { if (e.type === 'win') e.reverted = true; });
+    }
+  }
+  function cycleCheck(s){
+    if (s.status !== 'running') return { ok:true, msg:'El joc no està en marxa' };
+    const a = alive(s); if (!a.length) return { ok:false, msg:'No hi ha jugadors vius' };
+    const seen = new Set(); let cur = a[0];
+    while (cur && !seen.has(cur.id)){
+      if (!cur.alive) return { ok:false, msg:`Un objectiu apunta a un jugador mort` };
+      seen.add(cur.id); cur = byId(s, cur.targetId);
+    }
+    const ok = cur && cur.id === a[0].id && seen.size === a.length;
+    return { ok, msg: ok ? `Cicle únic correcte amb ${a.length} jugadors vius` : `ERROR: el cicle té ${seen.size} de ${a.length} jugadors (hi ha sub-bucles)` };
+  }
+  function seedDemo(s){
+    const NOMS=['Joan','Maria','Pau','Laia','Marc','Júlia','Arnau','Martina','Pol','Clàudia','Jordi','Núria','Oriol','Aina','Biel','Carla','Roger','Mireia','Guillem','Paula','Èric','Berta','Xavier','Ona','Adrià','Emma','Nil','Queralt','Àlex','Sara'];
+    const COGN=['Puig','Vila','Soler','Ferrer','Serra','Pujol','Roca','Casals','Font','Riera','Camps','Vidal','Bosch','Mas','Prat','Sala','Costa'];
+    const CASES=['Casa Roja','Casa Blava','Casa Verda','Casa Groga'];
+    Object.assign(s, { players:[], events:[], status:'setup', winnerId:null });
+    const used = new Set();
+    for (let i=0;i<30;i++){
+      let n; do { n = `${NOMS[i]} ${COGN[rnd(COGN.length)]} ${COGN[rnd(COGN.length)]}`; } while (used.has(n)); used.add(n);
+      s.players.push(newPlayer(s, { name:n, house:CASES[i%4], age:12+rnd(9) }));
+    }
+    startGame(s);
+    for (let i=0;i<9;i++){ const a = alive(s); const k = a[rnd(a.length)]; kill(s, k, byId(s,k.targetId), rnd(4) ? 'code' : 'self'); }
+    let t = Date.now();
+    for (let i = s.events.length-1; i >= 0; i--){ t -= (4 + rnd(30)) * 60000; s.events[i].ts = t; const v = byId(s, s.events[i].victimId); if (v) v.diedAt = t; }
+  }
+
+  // ---------- API PÚBLICA (mateixos noms/formes que les RPC de Supabase) ----------
+  const api = {
+    mode: 'local',
+    async loginPin(pin){
+      return read(s => { const p = s.players.find(x => x.pin === String(pin).trim()); if (!p) fail('PIN incorrecte'); return p.token; });
+    },
+    async me(token){
+      return read(s => {
+        const p = s.players.find(x => x.token === token); if (!p) return null;
+        const t = p.alive && s.status === 'running' ? byId(s, p.targetId) : null;
+        return { status: s.status,
+          me: { name:p.name, house:p.house, age:p.age, alive:p.alive, kills:p.kills, deathCode:p.deathCode, deathReason:p.deathReason, diedAt:p.diedAt },
+          target: pub(t), killer: pub(byId(s, p.killedBy)), winner: pub(byId(s, s.winnerId)), isWinner: !!s.winnerId && s.winnerId === p.id };
+      });
+    },
+    async kill(token, code){
+      return tx(s => {
+        const k = s.players.find(x => x.token === token); if (!k) fail('Sessió no vàlida');
+        if (k.lockUntil > Date.now()) fail(`Massa intents fallits. Espera ${Math.ceil((k.lockUntil-Date.now())/1000)} s`);
+        if (!k.alive) fail('Estàs eliminat');
+        const v = byId(s, k.targetId); if (!v) fail('No tens cap objectiu');
+        if (String(code).trim() !== v.deathCode){
+          k.failCount = (k.failCount||0) + 1;
+          if (k.failCount >= 5){ k.failCount = 0; k.lockUntil = Date.now() + 60000; }
+          fail('Codi incorrecte', true);
+        }
+        k.failCount = 0;
+        kill(s, k, v, 'code');
+        return { ok:true };
+      });
+    },
+    async selfDeath(token){
+      return tx(s => {
+        const p = s.players.find(x => x.token === token && x.alive); if (!p) fail('No estàs viu al joc');
+        const h = hunterOf(s, p.id); if (!h) fail("No s'ha trobat el teu assassí");
+        kill(s, h, p, 'self');
+      });
+    },
+    async stats(){
+      return read(s => {
+        const feed = s.events.filter(e => !e.reverted).slice().sort((a,b) => b.ts - a.ts).slice(0,50)
+          .map(e => ({ type:e.type, how:e.how, ts:e.ts, killer: pub(byId(s,e.killerId)), victim: pub(byId(s,e.victimId)) }));
+        const houses = {};
+        s.players.forEach(p => { const h = houses[p.house] ||= { house:p.house, total:0, alive:0, kills:0 }; h.total++; h.alive += p.alive?1:0; h.kills += p.kills; });
+        return { status: s.status, winner: pub(byId(s, s.winnerId)), total: s.players.length, alive: alive(s).length,
+          ranking: s.players.filter(p => p.kills > 0).sort((a,b) => b.kills - a.kills || b.alive - a.alive || a.name.localeCompare(b.name)).slice(0,20)
+            .map(p => ({ name:p.name, house:p.house, age:p.age, kills:p.kills, alive:p.alive })),
+          houses: Object.values(houses).sort((a,b) => b.alive - a.alive || b.kills - a.kills),
+          feed };
+      });
+    },
+    admin: {
+      async login(pw){ return read(s => { checkAdmin(s,pw); return true; }); },
+      async state(pw){
+        return read(s => { checkAdmin(s,pw);
+          return { status:s.status, winnerId:s.winnerId, cycle: cycleCheck(s),
+            players: s.players.map(p => ({ id:p.id, name:p.name, house:p.house, age:p.age, token:p.token, pin:p.pin, deathCode:p.deathCode,
+              alive:p.alive, kills:p.kills, deathReason:p.deathReason, targetName: byId(s,p.targetId)?.name || null, killerName: byId(s,p.killedBy)?.name || null })),
+            events: s.events.slice().sort((a,b) => b.ts - a.ts).map(e => ({ id:e.id, type:e.type, how:e.how, ts:e.ts, reverted:!!e.reverted,
+              killerName: byId(s,e.killerId)?.name || null, victimName: byId(s,e.victimId)?.name || null, victimAlive: !!byId(s,e.victimId)?.alive })) };
+        });
+      },
+      async addPlayers(pw, list){
+        return tx(s => { checkAdmin(s,pw);
+          if (s.players.length + list.length > MAX) fail(`Màxim ${MAX} jugadors (ara n'hi ha ${s.players.length})`);
+          list.forEach(d => { const p = newPlayer(s, d); s.players.push(p); if (s.status === 'running') insertInCycle(s, p); });
+          return list.length;
+        });
+      },
+      async deletePlayer(pw, id){
+        return tx(s => { checkAdmin(s,pw);
+          if (s.status === 'running') fail('Amb el joc en marxa, fes servir "Retirar"');
+          s.players = s.players.filter(p => p.id !== id);
+        });
+      },
+      async start(pw){ return tx(s => { checkAdmin(s,pw); startGame(s); }); },
+      async reset(pw){
+        return tx(s => { checkAdmin(s,pw);
+          s.players.forEach(p => Object.assign(p, { alive:true, kills:0, killedBy:null, deathReason:null, diedAt:null, targetId:null, failCount:0, lockUntil:0 }));
+          Object.assign(s, { status:'setup', winnerId:null, events:[] });
+        });
+      },
+      async wipe(pw){ return tx(s => { checkAdmin(s,pw); Object.assign(s, { status:'setup', winnerId:null, players:[], events:[] }); }); },
+      async seedDemo(pw){ return tx(s => { checkAdmin(s,pw); seedDemo(s); }); },
+      // ⭐ Abandonament: el caçador del jugador hereta el seu objectiu (la cadena es re-enllaça)
+      async withdraw(pw, id){
+        return tx(s => { checkAdmin(s,pw);
+          if (s.status !== 'running') fail('El joc no està en marxa');
+          const p = byId(s,id); if (!p?.alive) fail('Jugador no vàlid');
+          const h = hunterOf(s, p.id); if (h) h.targetId = p.targetId;
+          Object.assign(p, { alive:false, targetId:null, deathReason:'withdraw', diedAt:Date.now(), killedBy:null });
+          s.events.push({ id: evId(), type:'withdraw', victimId:p.id, hunterId:h?.id || null, ts:Date.now() });
+          checkEnd(s);
+        });
+      },
+      // ⭐ Revertir mort: la víctima torna al cicle just després del seu assassí (si és viu)
+      async revert(pw, eventId){
+        return tx(s => { checkAdmin(s,pw);
+          const e = s.events.find(x => x.id === eventId && !x.reverted && (x.type === 'kill' || x.type === 'withdraw'));
+          if (!e) fail('Esdeveniment no vàlid');
+          const v = byId(s, e.victimId); if (!v) fail('El jugador ja no existeix'); if (v.alive) fail('Aquest jugador ja és viu');
+          reopenIfFinished(s);
+          if (s.status !== 'running') fail('El joc no està en marxa');
+          insertInCycle(s, v, e.type === 'kill' ? e.killerId : e.hunterId);
+          if (e.type === 'kill'){ const k = byId(s, e.killerId); if (k) k.kills = Math.max(0, k.kills-1); }
+          Object.assign(v, { alive:true, killedBy:null, deathReason:null, diedAt:null });
+          e.reverted = true;
+        });
+      },
+      async setPassword(pw, newPw){
+        return tx(s => { checkAdmin(s,pw); if (!newPw || newPw.length < 4) fail('Mínim 4 caràcters'); s.adminPassword = newPw; });
+      },
+    },
+    // Només mode prova: PINs d'exemple a la pantalla d'entrada
+    async demoHint(){ return read(s => s.players.filter(p => p.alive).slice(0,4).map(p => ({ name:p.name, pin:p.pin }))); },
+    subscribe(cb){ window.addEventListener('storage', e => { if (e.key === LS) cb(); }); },
+    _init(){ if (!load()) { const s = empty(); seedDemo(s); save(s); } },
+  };
+  return api;
+})();
+
+const API = window.API || LocalAPI;
+const DEMO = API.mode === 'local';
+if (DEMO){ LocalAPI._init(); $('#modeTag').hidden = false; }
+
+/* =====================================================================
+   SESSIÓ
+   ===================================================================== */
+const TK = 'pastanaga_token', AK = 'pastanaga_admin';
+const getToken = () => localStorage.getItem(TK);
+const adminPw = () => sessionStorage.getItem(AK);
+(function readTokenFromUrl(){
+  const t = new URLSearchParams(location.search).get('token');
+  if (t){ localStorage.setItem(TK, t); history.replaceState(null, '', location.pathname + '#/'); }
+})();
+
+/* =====================================================================
+   MODAL
+   ===================================================================== */
+function modal({ title, html='', confirm='Confirmar', danger=false, onConfirm }){
+  const m = $('#modal');
+  m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><h3>${title}</h3><div>${html}</div><div class="merr"></div>
+    <div class="mbtns"><button class="btn" data-m="cancel">Cancel·la</button><button class="btn ${danger?'danger':'primary'}" data-m="ok">${confirm}</button></div></div>`;
+  m.classList.add('open');
+  const close = () => { m.classList.remove('open'); m.innerHTML = ''; };
+  const ok = m.querySelector('[data-m=ok]');
+  const run = async () => {
+    ok.disabled = true;
+    try { await onConfirm(m); close(); render(); }
+    catch(err){ m.querySelector('.merr').textContent = err.message; ok.disabled = false; render(); }
+  };
+  m.onclick = e => { if (e.target === m || e.target.dataset.m === 'cancel') close(); else if (e.target.dataset.m === 'ok') run(); };
+  m.onkeydown = e => { if (e.key === 'Enter' && !ok.disabled){ e.preventDefault(); run(); } if (e.key === 'Escape') close(); };
+  const inp = m.querySelector('input'); setTimeout(() => (inp || ok).focus(), 60);
+}
+
+/* =====================================================================
+   VISTES
+   ===================================================================== */
+const FAREWELLS = ['Descansa en pau, pastanaga. 🥕🪦','Has lluitat amb honor. La teva llegenda perdura.','El joc continua sense tu… però amb el teu record.','Ara pots fer d\'espectador des de les estadístiques 📊','Una baixa digna. Ningú oblidarà la teva valentia.'];
+
+async function viewLogin(msg=''){
+  const hint = DEMO ? await API.demoHint() : [];
+  return `<section class="card center">
+    <div style="font-size:56px">🥕</div>
+    <h2>Entra al joc</h2>
+    <p class="muted">Introdueix el teu PIN de 6 xifres o obre l'enllaç personal que t'ha enviat l'organització.</p>
+    <form class="form" data-form="login">
+      <input class="pin" name="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="••••••" required>
+      <button class="btn primary big">Entrar</button>
+    </form>
+    ${msg ? `<p class="bad-t">${esc(msg)}</p>` : ''}
+  </section>
+  ${hint.length ? `<section class="card small"><div class="label">🧪 Mode prova — PINs d'exemple</div>
+    ${hint.map(h => `<div class="row" style="justify-content:space-between"><span>${esc(h.name)}</span><button class="btn sm" data-act="demopin" data-pin="${h.pin}">${h.pin}</button></div>`).join('')}
+    <p class="muted">Al panell d'admin (contrasenya <code>pastanaga</code>) pots entrar com qualsevol jugador.</p></section>` : ''}`;
+}
+
+async function viewPlayer(){
+  const token = getToken();
+  if (!token) return viewLogin();
+  const d = await API.me(token);
+  if (!d){ localStorage.removeItem(TK); return viewLogin('Aquest accés ja no és vàlid.'); }
+  const { me, target, killer, winner, status } = d;
+  let html = `<section class="card hero">
+    <div><div class="muted small">Hola,</div><h2>${esc(me.name)}</h2><div class="muted">🏠 ${esc(me.house)}${me.age!=null?` · ${me.age} anys`:''}</div></div>
+    <div style="text-align:right">${status==='setup' ? '<span class="badge wait">⏳ ESPERANT</span>' : me.alive ? '<span class="badge ok">● VIU</span>' : '<span class="badge bad">✖ ELIMINAT</span>'}
+    <div class="muted small" style="margin-top:8px">🔪 ${me.kills} ${me.kills===1?'baixa':'baixes'}</div></div>
+  </section>`;
+
+  if (status === 'finished' && winner){
+    html += `<section class="card winner"><div class="big">🏆</div>${d.isWinner ? '<h2>HAS GUANYAT!</h2><p>Ets l\'última pastanaga en peu.</p>' : `<h2>${esc(winner.name)}</h2><p class="muted">${esc(winner.house)} ha guanyat el joc</p>`}</section>`;
+  }
+  if (status === 'setup'){
+    html += `<section class="card center"><div style="font-size:40px">⏳</div><h3>El joc encara no ha començat</h3><p class="muted">Quan l'organització faci el sorteig, aquí veuràs el teu objectiu. Torna-hi més tard!</p></section>`;
+  } else if (me.alive && status === 'running' && target){
+    html += `<section class="card target"><div class="label">🎯 El teu objectiu</div>
+      <h2>${esc(target.name)}</h2>
+      <div class="chips"><span>🏠 ${esc(target.house)}</span>${target.age!=null?`<span>🎂 ${target.age} anys</span>`:''}</div></section>
+      <div class="actions">
+        <button class="btn primary big" data-act="kill">🔪 He matat el meu objectiu</button>
+        <button class="btn block" data-act="selfdeath">💀 M'han matat</button>
+      </div>
+      <section class="card"><div class="label">🔐 El teu codi de mort</div>
+        <div class="codebox blur" data-act="reveal">${esc(me.deathCode)}</div>
+        <p class="muted small">Toca per veure'l. Dona'l <b>només</b> a qui t'hagi matat: el necessita per confirmar la teva baixa.</p></section>`;
+  } else if (!me.alive){
+    const msg = me.deathReason === 'withdraw' ? 'Has abandonat el joc.'
+      : killer ? `T'ha eliminat <b>${esc(killer.name)}</b> <span class="muted">(${esc(killer.house)})</span>${me.diedAt ? ` · ${ago(me.diedAt)}` : ''}.` : 'Has estat eliminat.';
+    html += `<section class="card center"><div style="font-size:48px">🪦</div><h3>${msg}</h3><p class="muted">${FAREWELLS[me.name.length % FAREWELLS.length]}</p>
+      <a class="btn" href="#/stats">📊 Veure estadístiques</a></section>`;
+  }
+  html += `<div class="center"><button class="btn sm" data-act="logout">Tancar sessió</button></div>`;
+  return html;
+}
+
+function feedText(e){
+  const who = p => p ? `<b>${esc(p.name)}</b> <span class="muted">(${esc(p.house)})</span>` : '<b>?</b>';
+  if (e.type === 'kill') return `🔪 ${who(e.killer)} ha eliminat ${who(e.victim)}`;
+  if (e.type === 'withdraw') return `🚪 ${who(e.victim)} s'ha retirat del joc`;
+  if (e.type === 'start') return `🎲 Sorteig fet: comença el joc!`;
+  if (e.type === 'win') return `🏆 ${who(e.killer)} guanya el joc!`;
+  return esc(e.type);
+}
+
+async function viewStats(){
+  const s = await API.stats();
+  const dead = s.total - s.alive, pct = s.total ? Math.round(s.alive / s.total * 100) : 0;
+  return `
+  ${s.status === 'finished' && s.winner ? `<section class="card winner"><div class="big">🏆</div><h2>${esc(s.winner.name)}</h2><p class="muted">${esc(s.winner.house)} · guanyador/a</p></section>` : ''}
+  <section class="card">
+    <div class="label">Estat global ${s.status==='setup' ? '· el joc no ha començat' : s.status==='finished' ? '· joc acabat' : '· en joc'}</div>
+    <div class="grid3">
+      <div class="stat"><b class="ok-t">${s.alive}</b><span class="small muted">Vius</span></div>
+      <div class="stat"><b class="bad-t">${dead}</b><span class="small muted">Eliminats</span></div>
+      <div class="stat"><b>${s.total}</b><span class="small muted">Total</span></div>
+    </div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+  </section>
+  <section class="card"><h3>🔪 Top Killers</h3>
+    ${s.ranking.length ? `<table><thead><tr><th>#</th><th>Jugador</th><th>Edat</th><th class="n">Baixes</th></tr></thead><tbody>
+      ${s.ranking.map((r,i) => `<tr><td class="rank">${i+1}</td><td><b>${esc(r.name)}</b> ${r.alive ? '<span class="pill ok">viu</span>' : '<span class="pill bad">mort</span>'}<div class="small muted">${esc(r.house)}</div></td><td>${r.age ?? '–'}</td><td class="n"><b>${r.kills}</b></td></tr>`).join('')}
+    </tbody></table>` : '<p class="muted">Encara no hi ha cap baixa.</p>'}
+  </section>
+  <section class="card"><h3>🏠 Per cases</h3>
+    <table><thead><tr><th>Casa</th><th class="n">Vius</th><th class="n">Morts</th><th class="n">Baixes fetes</th></tr></thead><tbody>
+      ${s.houses.map(h => `<tr><td><b>${esc(h.house)}</b></td><td class="n ok-t">${h.alive}</td><td class="n bad-t">${h.total - h.alive}</td><td class="n">${h.kills}</td></tr>`).join('')}
+    </tbody></table>
+  </section>
+  <section class="card"><h3>📰 Activitat recent</h3>
+    ${s.feed.length ? `<ul class="feed">${s.feed.map(e => `<li>${feedText(e)}<div class="small muted">${ago(e.ts)}</div></li>`).join('')}</ul>` : '<p class="muted">Sense activitat.</p>'}
+  </section>`;
+}
+
+let adminState = null, showTargets = false;
+function viewAdminLogin(msg=''){
+  return `<section class="card"><h2>🛠️ Administració</h2>
+    <form class="form" data-form="adminlogin"><input type="password" name="pw" placeholder="Contrasenya d'admin" autocomplete="current-password" required>
+    <button class="btn primary big">Entrar</button></form>
+    ${msg ? `<p class="bad-t">${esc(msg)}</p>` : ''}
+    ${DEMO ? '<p class="muted small">Mode prova: la contrasenya és <code>pastanaga</code>.</p>' : ''}</section>`;
+}
+function evAdminText(e){
+  if (e.type === 'kill') return `🔪 <b>${esc(e.killerName||'?')}</b> ha eliminat <b>${esc(e.victimName||'?')}</b>${e.how==='self' ? ' <span class="muted small">(declarat per la víctima)</span>' : ''}`;
+  if (e.type === 'withdraw') return `🚪 <b>${esc(e.victimName||'?')}</b> s'ha retirat`;
+  if (e.type === 'start') return '🎲 Sorteig fet — comença el joc';
+  if (e.type === 'win') return `🏆 <b>${esc(e.killerName||'?')}</b> guanya el joc`;
+  return esc(e.type);
+}
+async function viewAdmin(){
+  const pw = adminPw();
+  if (!pw) return viewAdminLogin();
+  try { adminState = await API.admin.state(pw); }
+  catch(e){ sessionStorage.removeItem(AK); return viewAdminLogin(e.message); }
+  const st = adminState, ps = st.players;
+  const nAlive = ps.filter(p => p.alive).length;
+  const houses = [...new Set(ps.map(p => p.house))];
+  const statusTxt = { setup:'<span class="badge wait">⏳ Preparació</span>', running:'<span class="badge ok">▶ En joc</span>', finished:'<span class="badge bad">🏁 Acabat</span>' }[st.status];
+  return `
+  <section class="card">
+    <div class="row" style="justify-content:space-between"><h2>🛠️ Panell d'admin</h2>${statusTxt}</div>
+    <p class="muted">${ps.length}/200 jugadors · ${nAlive} vius</p>
+    ${st.status !== 'setup' ? `<p class="${st.cycle.ok ? 'ok-t' : 'bad-t'}">${st.cycle.ok ? '✅' : '❌'} ${esc(st.cycle.msg)}</p>` : ''}
+    <div class="row">
+      <button class="btn primary" data-act="start">🎲 ${st.status === 'setup' ? 'Sortejar objectius i començar' : 'Tornar a sortejar (reinicia)'}</button>
+      ${st.status !== 'setup' ? '<button class="btn" data-act="reset">↺ Reiniciar joc</button>' : ''}
+      ${DEMO ? '<button class="btn" data-act="seed">🧪 Carregar dades de prova</button>' : ''}
+      <button class="btn danger" data-act="wipe">🗑 Esborrar-ho tot</button>
+    </div>
+  </section>
+
+  <section class="card"><h3>➕ Afegir jugador</h3>
+    <form class="form3" data-form="add">
+      <input name="name" placeholder="Nom i cognoms" required>
+      <input name="house" placeholder="Casa / Grup" list="houses">
+      <input name="age" type="number" min="1" max="120" placeholder="Edat" inputmode="numeric">
+      <button class="btn primary">Afegir</button>
+    </form>
+    <datalist id="houses">${houses.map(h => `<option value="${esc(h)}">`).join('')}</datalist>
+    ${st.status === 'running' ? '<p class="muted small">El joc està en marxa: el nou jugador s\'inserirà al cicle en una posició aleatòria.</p>' : ''}
+    <details style="margin-top:12px"><summary>📋 Importació massiva (enganxa des d'Excel / CSV)</summary>
+      <p class="muted small">Una línia per jugador: <code>Nom, Casa, Edat</code> o <code>Nom; Cognoms; Casa; Edat</code>. Separadors: tabulador (Excel), coma o punt i coma.</p>
+      <form class="form" data-form="bulk"><textarea name="text" placeholder="Anna Puig Soler	Casa Roja	15&#10;Pere Vila	Casa Blava	17"></textarea><button class="btn primary">Importar</button></form>
+    </details>
+  </section>
+
+  <section class="card ${showTargets ? 'show-targets' : ''}" id="plist">
+    <div class="row" style="justify-content:space-between"><h3>👥 Jugadors i credencials</h3>
+      <div class="row"><button class="btn sm" data-act="toggletargets">${showTargets ? '🙈 Amagar objectius' : '👁 Veure objectius'}</button><button class="btn sm" data-act="csv">⬇ CSV credencials</button></div></div>
+    <input id="search" placeholder="🔎 Cerca per nom, casa o PIN" style="margin:8px 0">
+    ${ps.length ? ps.map(p => `<div class="prow" data-s="${esc((p.name+' '+p.house+' '+p.pin).toLowerCase())}">
+      <div class="prow-main">
+        <div><b>${esc(p.name)}</b> ${st.status==='setup' ? '' : p.alive ? '<span class="pill ok">viu</span>' : `<span class="pill bad">${p.deathReason==='withdraw' ? 'retirat' : 'mort'}</span>`}</div>
+        <div class="muted small">${esc(p.house)} · ${p.age ?? '?'} anys · 🔪 ${p.kills} · PIN <code>${p.pin}</code> · codi mort <code>${esc(p.deathCode)}</code></div>
+        <div class="muted small tgt">🎯 ${esc(p.targetName || '—')}${p.killerName ? ` · ☠️ per ${esc(p.killerName)}` : ''}</div>
+      </div>
+      <div class="prow-btns">
+        <button class="btn sm" data-act="copylink" data-id="${p.id}">🔗 Enllaç</button>
+        <button class="btn sm" data-act="copymsg" data-id="${p.id}">💬 Missatge</button>
+        <a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(waMsg(p))}">🟢 WhatsApp</a>
+        ${DEMO ? `<button class="btn sm" data-act="impersonate" data-id="${p.id}">👤 Entrar com</button>` : ''}
+        ${st.status === 'running' && p.alive ? `<button class="btn sm danger" data-act="withdraw" data-id="${p.id}">🚪 Retirar</button>` : ''}
+        ${st.status !== 'running' ? `<button class="btn sm danger" data-act="del" data-id="${p.id}">🗑</button>` : ''}
+      </div></div>`).join('') : '<p class="muted">Encara no hi ha jugadors.</p>'}
+  </section>
+
+  <section class="card"><h3>🧾 Historial i eines de rescat</h3>
+    ${st.events.length ? st.events.map(e => `<div class="ev ${e.reverted ? 'rev' : ''}"><div>${evAdminText(e)}<div class="small muted">${ago(e.ts)}</div></div>
+      ${!e.reverted && (e.type === 'kill' || e.type === 'withdraw') && !e.victimAlive ? `<button class="btn sm" data-act="revert" data-id="${e.id}">↩ Revertir</button>` : ''}</div>`).join('') : '<p class="muted">Sense esdeveniments.</p>'}
+  </section>
+
+  <section class="card"><h3>🔑 Seguretat</h3>
+    <form class="form" data-form="setpw"><input type="password" name="pw" placeholder="Nova contrasenya d'admin" autocomplete="new-password" required><button class="btn">Canviar contrasenya</button></form>
+    <div style="margin-top:10px"><button class="btn sm" data-act="adminlogout">Sortir de l'admin</button></div>
+  </section>`;
+}
+
+/* =====================================================================
+   ENLLAÇOS / MISSATGES
+   ===================================================================== */
+const baseUrl = () => location.href.split(/[?#]/)[0];
+const linkFor = p => `${baseUrl()}?token=${encodeURIComponent(p.token)}`;
+const waMsg = p => `🥕 *Joc de la Pastanaga*\nHola ${p.name}! Aquest és el teu accés personal (no el comparteixis amb ningú):\n${linkFor(p)}\n\nPIN alternatiu: ${p.pin}`;
+const playerById = id => adminState?.players.find(p => p.id === id);
+
+/* =====================================================================
+   ACCIONS
+   ===================================================================== */
+const failLock = { n:0 };
+const actions = {
+  reveal: el => el.classList.toggle('blur'),
+  logout: () => { localStorage.removeItem(TK); render(); },
+  demopin: async el => { try { localStorage.setItem(TK, await API.loginPin(el.dataset.pin)); render(); } catch(e){ toast(e.message, true); } },
+  kill: () => modal({
+    title: '🔪 Confirmar eliminació',
+    html: `<p>Demana a la teva víctima el seu <b>codi de mort de 3 xifres</b> (el té a la seva pantalla) i introdueix-lo:</p>
+      <input class="pin" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="•••" id="killcode">`,
+    confirm: 'Confirmar mort',
+    onConfirm: async m => {
+      const code = m.querySelector('#killcode').value;
+      if (!/^\d{3}$/.test(code)) throw new Error('El codi ha de tenir 3 xifres');
+      await API.kill(getToken(), code);
+      toast('🎯 Baixa confirmada! Aquí tens el teu nou objectiu.');
+    } }),
+  selfdeath: () => modal({
+    title: "💀 M'han matat",
+    html: '<p>Segur que vols declarar-te <b>eliminat</b>? La baixa s\'atribuirà a qui et perseguia i el teu objectiu passarà a ser seu.</p><p class="bad-t small">Aquesta acció no es pot desfer (només l\'organització pot revertir-la).</p>',
+    confirm: 'Sí, estic mort', danger: true,
+    onConfirm: async () => { await API.selfDeath(getToken()); } }),
+  start: () => modal({
+    title: '🎲 Sortejar objectius',
+    html: adminState.status === 'setup'
+      ? `<p>Es barrejaran els <b>${adminState.players.length}</b> jugadors i es crearà un únic cercle tancat. Els jugadors veuran el seu objectiu immediatament.</p>`
+      : '<p class="bad-t">Atenció: el joc ja ha començat. Tornar a sortejar <b>reviu tothom, esborra baixes i historial</b> i crea objectius nous.</p>',
+    confirm: 'Sortejar', danger: adminState.status !== 'setup',
+    onConfirm: async () => { await API.admin.start(adminPw()); toast('🎲 Objectius assignats!'); } }),
+  reset: () => modal({ title:'↺ Reiniciar joc', html:'<p>Tots els jugadors tornaran a estar vius, sense objectius ni baixes. Els jugadors i els seus PINs es mantenen.</p>', confirm:'Reiniciar', danger:true,
+    onConfirm: async () => { await API.admin.reset(adminPw()); } }),
+  wipe: () => modal({ title:'🗑 Esborrar-ho tot', html:'<p>S\'eliminaran <b>tots els jugadors</b>, PINs i historial. No es pot desfer.</p><p>Escriu <b>ESBORRAR</b> per confirmar:</p><input id="wipeok">', confirm:'Esborrar', danger:true,
+    onConfirm: async m => { if (m.querySelector('#wipeok').value.trim().toUpperCase() !== 'ESBORRAR') throw new Error('Escriu ESBORRAR'); await API.admin.wipe(adminPw()); } }),
+  seed: () => modal({ title:'🧪 Dades de prova', html:'<p>Substitueix tot per 30 jugadors ficticis amb el joc començat i algunes baixes.</p>', confirm:'Carregar', danger:true,
+    onConfirm: async () => { await API.admin.seedDemo(adminPw()); } }),
+  toggletargets: el => { showTargets = !showTargets; $('#plist').classList.toggle('show-targets', showTargets); el.textContent = showTargets ? '🙈 Amagar objectius' : '👁 Veure objectius'; },
+  copylink: el => copy(linkFor(playerById(el.dataset.id))),
+  copymsg: el => copy(waMsg(playerById(el.dataset.id))),
+  impersonate: el => { localStorage.setItem(TK, playerById(el.dataset.id).token); location.hash = '#/'; render(); },
+  withdraw: el => { const p = playerById(el.dataset.id); modal({ title:'🚪 Retirar jugador', html:`<p><b>${esc(p.name)}</b> quedarà fora del joc. Qui el perseguia heretarà el seu objectiu automàticament.</p>`, confirm:'Retirar', danger:true,
+    onConfirm: async () => { await API.admin.withdraw(adminPw(), p.id); } }); },
+  del: el => { const p = playerById(el.dataset.id); modal({ title:'🗑 Esborrar jugador', html:`<p>Esborrar <b>${esc(p.name)}</b>? El seu enllaç i PIN deixaran de funcionar.</p>`, confirm:'Esborrar', danger:true,
+    onConfirm: async () => { await API.admin.deletePlayer(adminPw(), p.id); } }); },
+  revert: el => modal({ title:'↩ Revertir', html:'<p>El jugador tornarà a estar viu i es reinserirà al cercle just després del seu assassí (que perdrà la baixa). El cicle únic es manté.</p>', confirm:'Revertir',
+    onConfirm: async () => { await API.admin.revert(adminPw(), isNaN(+el.dataset.id) ? el.dataset.id : +el.dataset.id); toast('↩ Revertit'); } }),
+  csv: () => {
+    const rows = [['Nom','Casa','Edat','PIN','Enllaç'], ...adminState.players.map(p => [p.name, p.house, p.age ?? '', p.pin, linkFor(p)])];
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿'+csv], { type:'text/csv' })); a.download = 'credencials-pastanaga.csv'; a.click();
+  },
+  adminlogout: () => { sessionStorage.removeItem(AK); render(); },
+};
+
+function parseBulk(text){
+  const out = [];
+  text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(line => {
+    const c = line.split(/\t|;|,/).map(x => x.trim());
+    if (/^nom\b|^name\b/i.test(c[0])) return; // capçalera
+    if (c.length >= 4 && /^\d+$/.test(c[3])) out.push({ name:`${c[0]} ${c[1]}`.trim(), house:c[2], age:c[3] });
+    else out.push({ name:c[0], house:c[1] || '', age:c[2] || '' });
+  });
+  return out.filter(p => p.name);
+}
+
+const forms = {
+  login: async f => { try { localStorage.setItem(TK, await API.loginPin(f.pin.value)); render(); } catch(e){ $('#app').innerHTML = await viewLogin(e.message); } },
+  adminlogin: async f => { try { await API.admin.login(f.pw.value); sessionStorage.setItem(AK, f.pw.value); render(); } catch(e){ $('#app').innerHTML = viewAdminLogin(e.message); } },
+  add: async f => {
+    try { await API.admin.addPlayers(adminPw(), [{ name:f.name.value, house:f.house.value, age:f.age.value }]); toast(`✅ ${f.name.value} afegit`); await render(); $('[data-form=add] [name=name]')?.focus(); }
+    catch(e){ toast(e.message, true); }
+  },
+  bulk: async f => {
+    const list = parseBulk(f.text.value); if (!list.length) return toast('No s\'ha trobat cap jugador', true);
+    try { const n = await API.admin.addPlayers(adminPw(), list); toast(`✅ ${n} jugadors importats`); render(); } catch(e){ toast(e.message, true); }
+  },
+  setpw: async f => { try { await API.admin.setPassword(adminPw(), f.pw.value); sessionStorage.setItem(AK, f.pw.value); toast('🔑 Contrasenya canviada'); f.reset(); } catch(e){ toast(e.message, true); } },
+};
+
+document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el && actions[el.dataset.act]){ e.preventDefault(); actions[el.dataset.act](el); } });
+document.addEventListener('submit', e => { const f = e.target.closest('form[data-form]'); if (f){ e.preventDefault(); forms[f.dataset.form](f); } });
+document.addEventListener('input', e => {
+  if (e.target.id === 'search'){ const q = e.target.value.toLowerCase(); document.querySelectorAll('.prow').forEach(r => r.style.display = r.dataset.s.includes(q) ? '' : 'none'); }
+});
+
+/* =====================================================================
+   ROUTER
+   ===================================================================== */
+const route = () => (location.hash.replace(/^#/, '') || '/');
+let rendering = false;
+async function render(){
+  if (rendering) return; rendering = true;
+  try {
+    const r = route();
+    document.querySelectorAll('nav.tabs a').forEach(a => a.classList.toggle('on', a.dataset.r === r));
+    const app = $('#app');
+    app.className = r === '/admin' ? 'wide' : '';
+    const q = $('#search')?.value;
+    app.innerHTML = r === '/stats' ? await viewStats() : r === '/admin' ? await viewAdmin() : await viewPlayer();
+    if (q && $('#search')){ $('#search').value = q; $('#search').dispatchEvent(new Event('input', { bubbles:true })); }
+  } catch(e){ console.error(e); toast(e.message, true); }
+  finally { rendering = false; }
+}
+window.addEventListener('hashchange', render);
+// Temps real: un altre dispositiu/pestanya canvia dades -> refresquem (si no s'està escrivint)
+const softRefresh = () => { const a = document.activeElement; if (!$('#modal').classList.contains('open') && !(a && /INPUT|TEXTAREA/.test(a.tagName))) render(); };
+API.subscribe?.(softRefresh);
+setInterval(() => { if (route() !== '/admin') softRefresh(); }, 30000);
+render();
+</script>
+</body>
+</html>
