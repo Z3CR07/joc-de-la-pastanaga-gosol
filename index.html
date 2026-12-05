@@ -3,113 +3,304 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f0d0b">
-<title>Joc de la Pastanaga</title>
+<meta name="theme-color" content="#FAF8F5">
+<title>Joc de la Pastanaga · Gósol</title>
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f0d0b;--card:#1b1714;--card2:#231d19;--line:#2e2621;--txt:#f6f0ea;--mut:#a8998d;--or:#ff7a1a;--or2:#ffb067;--ok:#3ecf6e;--bad:#ff5252;--r:16px}
+:root{
+  --bg:#FAF8F5; --bg2:#F4F1EA; --card:#FFFFFF; --line:#E6E2D8; --line2:#EFEBE3;
+  --pine:#2D4A3E; --pine2:#3A5A40; --sage:#E8EEE9; --sage2:#C9D6CC;
+  --carrot:#E07A5F; --carrot-d:#C9654B; --carrot-l:#FBEDE8;
+  --red:#C85A53; --red-l:#F8E9E7;
+  --txt:#23302A; --mut:#7A7F77; --mut2:#A3A69E;
+  --r:20px; --r-sm:14px;
+  --sh:0 1px 2px rgba(45,74,62,.04), 0 4px 16px rgba(45,74,62,.06);
+  --sh-lg:0 2px 4px rgba(45,74,62,.05), 0 12px 32px rgba(45,74,62,.10);
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;z-index:20;background:#0f0d0bf0;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px}
-header h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.01em}
-header .demo{margin-left:auto;font-size:11px;padding:3px 8px;border-radius:99px;background:#3a2a12;color:var(--or2)}
-main{max-width:620px;margin:0 auto;padding:16px}
-main.wide{max-width:960px}
-h2{margin:.1em 0 .2em;font-size:24px;line-height:1.2}
-h3{margin:0 0 10px;font-size:17px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
-.label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700;margin-bottom:6px}
-.muted{color:var(--mut)} .small{font-size:13px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:var(--card2);border-radius:12px;padding:12px;text-align:center}
-.stat b{display:block;font-size:28px;line-height:1.1}
-.badge{display:inline-flex;align-items:center;gap:6px;font-weight:800;padding:6px 12px;border-radius:99px;font-size:14px}
-.badge.ok{background:#173a24;color:var(--ok)} .badge.bad{background:#3e1717;color:var(--bad)} .badge.wait{background:#3a2a12;color:var(--or2)}
-.pill{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:700;vertical-align:middle}
-.pill.ok{background:#173a24;color:var(--ok)} .pill.bad{background:#3e1717;color:var(--bad)}
-.hero{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.target{background:linear-gradient(135deg,#ff7a1a22,#1b1714 60%);border-color:#ff7a1a66}
-.target h2{font-size:30px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.chips span{background:var(--card2);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:15px}
-.btn{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--txt);font:inherit;font-weight:700;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn:active{transform:scale(.98)} .btn:disabled{opacity:.5}
-.btn.primary{background:var(--or);border-color:var(--or);color:#1a0d02}
-.btn.danger{background:#5a1a1a;border-color:#7a2323;color:#ffd6d6}
-.btn.big{width:100%;min-height:58px;font-size:18px}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom));min-height:100vh}
+img{max-width:100%}
+.ic{flex-shrink:0;vertical-align:middle}
+
+/* ---------- HEADER ---------- */
+header{position:sticky;top:0;z-index:20;background:rgba(250,248,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.hbar{max-width:560px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.logo{display:block;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px}
+.hbar .logo{width:38px;height:38px;padding:3px;border-radius:11px}
+.htitle{line-height:1.15}
+.htitle b{display:block;font-size:16px;font-weight:800;color:var(--pine);letter-spacing:-.01em}
+.htitle span{font-size:12px;color:var(--mut);font-weight:500}
+.demo{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.06em;padding:4px 9px;border-radius:99px;background:var(--carrot-l);color:var(--carrot-d)}
+
+/* ---------- LAYOUT ---------- */
+main{max-width:560px;margin:0 auto;padding:18px 16px 8px}
+main.wide{max-width:920px}
+h2{margin:0;font-size:22px;line-height:1.2;font-weight:800;color:var(--pine);letter-spacing:-.015em}
+h3{margin:0;font-size:16px;font-weight:700;color:var(--pine)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.card-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.card-h .ic{color:var(--pine2)}
+.card-h .sp{margin-left:auto}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);font-weight:700}
+.muted{color:var(--mut)} .small{font-size:13px} .center{text-align:center}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stack{display:grid;gap:10px}
+.sep{height:1px;background:var(--line2);margin:14px 0}
+
+/* ---------- BOTONS ---------- */
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--pine);font:inherit;font-weight:700;font-size:15px;border-radius:var(--r-sm);padding:10px 16px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s, background .15s, box-shadow .15s}
+.btn:active{transform:scale(.98)} .btn:disabled{opacity:.55;cursor:default}
+.btn.primary{background:var(--pine);border-color:var(--pine);color:#fff}
+.btn.accent{background:var(--carrot);border-color:var(--carrot);color:#fff;box-shadow:0 6px 18px rgba(224,122,95,.32)}
+.btn.accent:active{background:var(--carrot-d)}
+.btn.danger{background:var(--red);border-color:var(--red);color:#fff}
+.btn.danger-o{background:#fff;border:1.5px solid var(--red);color:var(--red)}
+.btn.soft{background:var(--sage);border-color:var(--sage);color:var(--pine)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--mut)}
+.btn.xl{width:100%;min-height:64px;font-size:18px;border-radius:18px}
+.btn.lg{width:100%;min-height:56px;font-size:16px}
 .btn.block{width:100%}
-.btn.sm{min-height:34px;padding:6px 10px;font-size:13px;border-radius:10px}
-.actions{display:grid;gap:10px;margin-bottom:14px}
-input,select,textarea{width:100%;font:inherit;color:var(--txt);background:#110e0c;border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}
-input:focus,textarea:focus{border-color:var(--or)}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:13px;border-radius:11px;gap:6px}
+
+/* ---------- FORMULARIS ---------- */
+input,select,textarea{width:100%;font:inherit;color:var(--txt);background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r-sm);padding:13px 14px;outline:none;transition:border-color .15s, background .15s}
+input:focus,textarea:focus{border-color:var(--pine2);background:#fff}
+input::placeholder,textarea::placeholder{color:var(--mut2)}
 textarea{min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:14px}
-.pin{font-size:30px;text-align:center;letter-spacing:.35em;font-weight:800}
+.pin{font-size:28px;text-align:center;letter-spacing:.4em;font-weight:800;color:var(--pine);padding:14px}
 .form{display:grid;gap:10px}
 .form3{display:grid;gap:10px;grid-template-columns:1fr}
-@media(min-width:640px){.form3{grid-template-columns:2fr 1.3fr .7fr auto}}
-.codebox{font-size:40px;font-weight:900;letter-spacing:.3em;text-align:center;padding:10px;border-radius:12px;background:#110e0c;cursor:pointer;user-select:none;transition:filter .2s}
-.codebox.blur{filter:blur(12px)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
-th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
-td.n{text-align:right;font-variant-numeric:tabular-nums}
-.rank{font-weight:800;color:var(--or2);width:28px}
-.feed{list-style:none;margin:0;padding:0}
-.feed li{padding:10px 0;border-bottom:1px solid var(--line)} .feed li:last-child{border:0}
-.bar{height:10px;background:#3e1717;border-radius:99px;overflow:hidden;margin-top:12px}
-.bar i{display:block;height:100%;background:var(--ok)}
-.winner{text-align:center;background:linear-gradient(135deg,#ffb06733,#1b1714);border-color:var(--or2)}
-.winner .big{font-size:48px}
-.prow{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
-.prow-main{min-width:200px;flex:1}
+@media(min-width:680px){.form3{grid-template-columns:2fr 1.4fr .7fr auto}}
+
+/* ---------- PILLS / ESTATS ---------- */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:var(--sage);color:var(--pine2)}
+.pill.bad{background:var(--red-l);color:var(--red)}
+.pill.wait{background:var(--bg2);color:var(--mut)}
+.pill.acc{background:var(--carrot-l);color:var(--carrot-d)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.ok-t{color:var(--pine2)} .bad-t{color:var(--red)} .acc-t{color:var(--carrot-d)}
+
+/* ---------- LOGIN ---------- */
+.login-hero{text-align:center;padding:26px 8px 18px}
+.login-hero .logo{width:112px;height:112px;margin:0 auto 18px;padding:8px;border-radius:28px;box-shadow:var(--sh-lg)}
+.login-hero h1{margin:0;font-size:28px;font-weight:800;color:var(--pine);letter-spacing:-.02em;line-height:1.1}
+.login-hero p{margin:8px auto 0;color:var(--mut);max-width:320px}
+.place{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--carrot-d);margin-bottom:10px}
+
+/* ---------- JUGADOR ---------- */
+.me{display:flex;align-items:center;gap:14px}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--sage);color:var(--pine);display:grid;place-items:center;font-weight:800;font-size:17px;flex-shrink:0}
+.me-info{flex:1;min-width:0}
+.me-info b{display:block;font-size:17px;color:var(--pine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-kills{text-align:center;padding-left:14px;border-left:1px solid var(--line2)}
+.me-kills b{display:block;font-size:22px;color:var(--carrot-d);line-height:1}
+.me-kills span{font-size:11px;color:var(--mut);font-weight:600}
+
+/* Fitxa / credencial de l'objectiu */
+.idcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-bottom:18px;box-shadow:var(--sh-lg)}
+.idcard-top{position:relative;background:var(--pine);color:#fff;padding:14px 18px 34px;overflow:hidden}
+.idcard-top .row{position:relative;z-index:1;justify-content:space-between}
+.idcard-top .t{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.idcard-top .no{font-size:12px;opacity:.7;font-variant-numeric:tabular-nums;letter-spacing:.05em}
+.idcard-top svg.mnt{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:46px}
+.idcard-body{padding:0 20px 20px;margin-top:-26px;position:relative}
+.idcard .avatar{width:64px;height:64px;font-size:22px;border:4px solid #fff;background:var(--carrot-l);color:var(--carrot-d);box-shadow:var(--sh)}
+.id-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut2);font-weight:700;margin:14px 0 2px}
+.id-name{font-size:30px;line-height:1.1;font-weight:800;color:var(--pine);letter-spacing:-.02em;word-break:break-word}
+.id-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.tag{display:inline-flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--line2);padding:8px 12px;border-radius:12px;font-weight:600;font-size:15px;color:var(--txt);max-width:100%}
+.tag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag .ic{color:var(--pine2)}
+.perf{height:0;border-top:2px dashed var(--line);margin:18px -20px 0}
+.idcard-foot{display:flex;align-items:center;gap:8px;padding-top:12px;font-size:12px;color:var(--mut)}
+
+.codebox{font-size:38px;font-weight:800;letter-spacing:.35em;text-align:center;padding:14px 0 14px .35em;border-radius:var(--r-sm);background:var(--bg);border:1.5px dashed var(--line);color:var(--pine);cursor:pointer;user-select:none;transition:filter .25s}
+.codebox.blur{filter:blur(11px)}
+.danger-zone{margin-top:26px;padding-top:18px;border-top:1px solid var(--line2)}
+
+.state{text-align:center;padding:28px 20px}
+.state .big-ic{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px}
+.state h3{font-size:19px;margin-bottom:6px}
+.state p{margin:0 auto;max-width:340px}
+
+.winner{text-align:center;background:linear-gradient(160deg,var(--carrot-l),#fff 70%);border-color:#F2D3C8}
+.winner .big-ic{background:#fff;color:var(--carrot-d);box-shadow:var(--sh)}
+
+/* ---------- ESTADÍSTIQUES ---------- */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--bg);border-radius:var(--r-sm);padding:12px 6px;text-align:center}
+.kpi b{display:block;font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--mut);font-weight:600}
+.bar{height:8px;background:var(--red-l);border-radius:99px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--pine2);border-radius:99px}
+.bar-legend{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px}
+
+.list{list-style:none;margin:0;padding:0}
+.li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2)}
+.li:last-child{border-bottom:0;padding-bottom:0}
+.li:first-child{padding-top:0}
+.li-main{flex:1;min-width:0}
+.li-main b{display:block;font-size:15px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li-main span{font-size:13px;color:var(--mut)}
+.rank{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--bg);color:var(--mut);flex-shrink:0}
+.rank.r1{background:var(--carrot);color:#fff}
+.rank.r2{background:#EBA48F;color:#fff}
+.rank.r3{background:#F4C9BB;color:var(--carrot-d)}
+.score{text-align:right;flex-shrink:0}
+.score b{display:block;font-size:20px;font-weight:800;color:var(--carrot-d);line-height:1}
+.score span{font-size:11px;color:var(--mut)}
+.hbar-mini{height:6px;background:var(--line2);border-radius:99px;overflow:hidden;margin-top:6px}
+.hbar-mini i{display:block;height:100%;background:var(--pine2);border-radius:99px}
+
+.feed{list-style:none;margin:0;padding:0 0 0 4px}
+.feed li{position:relative;padding:0 0 16px 26px}
+.feed li:last-child{padding-bottom:0}
+.feed li::before{content:"";position:absolute;left:5px;top:20px;bottom:0;width:1.5px;background:var(--line)}
+.feed li:last-child::before{display:none}
+.feed .fdot{position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.feed .fdot.kill{background:var(--carrot)} .feed .fdot.out{background:var(--mut2)} .feed .fdot.start{background:var(--pine2)} .feed .fdot.win{background:var(--carrot-d)}
+.feed .ft{font-size:14px;line-height:1.45}
+.feed .ft b{color:var(--pine)}
+.feed .fm{font-size:12px;color:var(--mut2);margin-top:2px}
+
+/* ---------- NORMES ---------- */
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rule{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line2)}
+.rule:last-child{border-bottom:0}
+.rule .ri{width:40px;height:40px;border-radius:12px;background:var(--sage);color:var(--pine);display:grid;place-items:center;flex-shrink:0}
+.rule b{display:block;color:var(--pine);font-size:15px;margin-bottom:2px}
+.rule p{margin:0;font-size:14px;color:var(--mut)}
+
+/* ---------- ADMIN ---------- */
+.prow{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line2)}
+.prow:last-child{border-bottom:0}
+.prow-main{min-width:0;flex:1 1 220px}
+.prow-main b{color:var(--pine)}
 .prow-btns{display:flex;gap:6px;flex-wrap:wrap}
-.tgt{display:none} .show-targets .tgt{display:block}
-code{background:#110e0c;padding:1px 6px;border-radius:6px;color:var(--or2)}
-.ev{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.tgt{display:none} .show-targets .tgt{display:flex}
+code{background:var(--bg2);padding:1px 7px;border-radius:6px;color:var(--pine);font-weight:700;font-size:13px}
+.ev{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line2);font-size:14px}
+.ev:last-child{border-bottom:0}
 .ev.rev{opacity:.45;text-decoration:line-through}
-.ok-t{color:var(--ok)} .bad-t{color:var(--bad)}
-nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:#151210f2;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{flex:1;text-align:center;padding:9px 0 11px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:600}
-nav.tabs a span{display:block;font-size:22px;line-height:1.2}
-nav.tabs a.on{color:var(--or)}
-.modal{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:50}
+.cycle{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:600;margin:12px 0}
+.cycle.ok{background:var(--sage);color:var(--pine2)} .cycle.bad{background:var(--red-l);color:var(--red)}
+details summary{cursor:pointer;font-weight:700;color:var(--pine);display:flex;align-items:center;gap:8px;list-style:none;padding:4px 0}
+details summary::-webkit-details-marker{display:none}
+
+/* ---------- FOOTER ---------- */
+footer{max-width:560px;margin:10px auto 0;padding:22px 16px 18px;text-align:center;color:var(--mut2);font-size:12px}
+footer .logo{width:40px;height:40px;margin:0 auto 8px;padding:3px;border-radius:12px;opacity:.75;filter:grayscale(.25)}
+footer b{display:block;color:var(--mut);font-weight:700;font-size:13px}
+footer a{color:var(--mut2);text-decoration:none;display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:6px 10px;border-radius:99px}
+footer a:active{background:var(--bg2)}
+
+/* ---------- NAVEGACIÓ INFERIOR ---------- */
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+nav.tabs .in{display:flex;width:100%;max-width:480px}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:var(--mut2);text-decoration:none;font-size:11px;font-weight:700;border-radius:14px}
+nav.tabs a .pillbg{display:grid;place-items:center;width:56px;height:30px;border-radius:99px;transition:background .2s,color .2s}
+nav.tabs a.on{color:var(--pine)}
+nav.tabs a.on .pillbg{background:var(--sage);color:var(--pine)}
+
+/* ---------- MODAL / TOAST ---------- */
+.modal{position:fixed;inset:0;background:rgba(35,48,42,.45);backdrop-filter:blur(2px);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .modal.open{display:flex}
-.sheet{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));animation:up .18s ease-out}
-@keyframes up{from{transform:translateY(30px);opacity:0}}
-@media(min-width:640px){.modal{align-items:center}.sheet{border-radius:20px}}
-.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.merr{color:var(--bad);font-weight:600;min-height:1.2em;margin-top:8px}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2b231d;border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
-#toast.show{opacity:1} #toast.err{border-color:var(--bad)}
-details summary{cursor:pointer;font-weight:700}
-.center{text-align:center}
+.sheet{width:100%;max-width:520px;background:#fff;border-radius:26px 26px 0 0;padding:10px 22px calc(22px + env(safe-area-inset-bottom));animation:up .22s cubic-bezier(.2,.8,.3,1);box-shadow:var(--sh-lg)}
+.grab{width:40px;height:4px;border-radius:99px;background:var(--line);margin:0 auto 16px}
+.sheet h3{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sheet p{color:var(--mut);margin:0 0 10px}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:640px){.modal{align-items:center}.sheet{border-radius:26px}.grab{display:none}.sheet{padding-top:22px}}
+.mbtns{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:18px}
+.merr{color:var(--red);font-weight:600;font-size:14px;min-height:1.3em;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);background:var(--pine);color:#fff;padding:11px 18px;border-radius:14px;z-index:60;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw;text-align:center;font-weight:600;font-size:14px;box-shadow:var(--sh-lg)}
+#toast.show{opacity:1;transform:translateX(-50%)} #toast.err{background:var(--red)}
 </style>
 </head>
 <body>
-<header><h1>🥕 Joc de la Pastanaga</h1><span class="demo" id="modeTag" hidden>MODE PROVA</span></header>
+<header><div class="hbar" id="hbar"></div></header>
 <main id="app"></main>
-<nav class="tabs">
-  <a href="#/" data-r="/"><span>🎯</span>Jugar</a>
-  <a href="#/stats" data-r="/stats"><span>📊</span>Estadístiques</a>
-  <a href="#/admin" data-r="/admin"><span>🛠️</span>Admin</a>
-</nav>
+<footer id="footer"></footer>
+<nav class="tabs"><div class="in" id="tabs"></div></nav>
 <div class="modal" id="modal"></div>
 <div id="toast"></div>
 
-<!-- ============================================================
-     PER PASSAR A SUPABASE: descomenta aquestes dues línies.
-     api-supabase.js defineix window.API i substitueix el mode local.
-     ============================================================ -->
+<!-- Connexió a Supabase (si les claus no hi són, l'app funciona en mode prova local) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="api-supabase.js"></script>
 
 <script>
 /* =====================================================================
+   MARCA — canvia aquí el logo i el nom de l'associació
+   ===================================================================== */
+const BRAND = {
+  logo: 'logo.jpg',                 // ruta o URL del logo (PNG, JPG o SVG)
+  assoc: 'Associació Juvenil de Gósol', // nom que surt al peu de pàgina
+  place: 'Gósol',
+  game: 'Joc de la Pastanaga',
+};
+// Placeholder si el logo no carrega
+const LOGO_FALLBACK = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#E8EEE9"/><path d="M14 46 26 26l8 12 6-8 10 16z" fill="#2D4A3E"/><circle cx="44" cy="20" r="5" fill="#E07A5F"/></svg>');
+const logoImg = (cls='logo') => `<img class="${cls}" src="${BRAND.logo}" alt="Logo ${esc(BRAND.assoc)}" onerror="this.onerror=null;this.src='${LOGO_FALLBACK}'">`;
+
+/* =====================================================================
+   ICONES (estil Lucide, inline per no dependre de cap CDN)
+   ===================================================================== */
+const ICONS = {
+  target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+  book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  mountain:'<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>',
+  leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  tree:'<path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/>',
+  carrot:'<path d="M2.27 21.7s9.87-3.5 12.73-6.36a4.5 4.5 0 0 0-6.36-6.37C5.77 11.84 2.27 21.7 2.27 21.7zM8.64 14l-2.05-2.04M15.34 15l-2.46-2.46"/><path d="M22 9s-1.33-2-3.5-2C16.86 7 15 9 15 9s1.33 2 3.5 2S22 9 22 9z"/><path d="M15 2s-2 1.33-2 3.5S15 9 15 9s2-1.84 2-3.5C17 3.33 15 2 15 2z"/>',
+  home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+  cake:'<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/>',
+  sword:'<polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/>',
+  skull:'<circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M8 20v2h8v-2"/><path d="m12.5 17-.5-1-.5 1h1z"/><path d="M16 20a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20"/>',
+  lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff:'<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
+  trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  hourglass:'<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  shuffle:'<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>',
+  rotate:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  history:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  message:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  door:'<path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+  key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+  shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
+  alert:'<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  arrow:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  flask:'<path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
+  settings:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+};
+const ic = (n, s=20, sw=2) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
+
+/* =====================================================================
    UTILITATS
    ===================================================================== */
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function rnd(n){ const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
 function randDigits(n){ let s=''; for(let i=0;i<n;i++) s+=rnd(10); return s; }
 function randToken(n=16){ const c='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s=''; for(let i=0;i<n;i++) s+=c[rnd(c.length)]; return s; }
@@ -122,16 +313,17 @@ function ago(ts){
   const h = Math.floor(m/60); if (h < 24) return `fa ${h} h`;
   const d = Math.floor(h/24); return `fa ${d} dia${d>1?'s':''}`;
 }
+const initials = n => String(n||'?').trim().split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase();
+function serial(name){ let h = 0; for (const c of String(name)) h = (h*31 + c.charCodeAt(0)) >>> 0; return String(h % 10000).padStart(4,'0'); }
 function toast(msg, err=false){ const t=$('#toast'); t.textContent=msg; t.className='show'+(err?' err':''); clearTimeout(t._h); t._h=setTimeout(()=>t.className='',2600); }
 async function copy(text){
   try { await navigator.clipboard.writeText(text); }
   catch { const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
-  toast('📋 Copiat!');
+  toast('Copiat al porta-retalls');
 }
 
 /* =====================================================================
    API LOCAL (localStorage) — mateixa interfície que api-supabase.js
-   Tota la lògica del joc viu aquí; a Supabase viu a schema.sql.
    ===================================================================== */
 const LocalAPI = (() => {
   const LS = 'pastanaga_db_v1';
@@ -159,7 +351,6 @@ const LocalAPI = (() => {
       alive: true, targetId: null, kills: 0, killedBy: null, deathReason: null, diedAt: null,
       failCount: 0, lockUntil: 0, createdAt: Date.now() };
   }
-  // Insereix p dins del cicle just després d'un "caçador" (h -> p -> antic objectiu de h)
   function insertInCycle(s, p, preferredHunterId){
     const a = alive(s).filter(x => x.id !== p.id);
     if (!a.length) { p.targetId = null; return; }
@@ -168,7 +359,7 @@ const LocalAPI = (() => {
     if (!h.targetId) h.targetId = h.id;
     p.targetId = h.targetId; h.targetId = p.id;
   }
-  // ⭐ Sorteig: barreja i crea UN ÚNIC cicle hamiltonià: j[i] -> j[(i+1) % N]
+  // Sorteig: un únic cicle hamiltonià j[i] -> j[(i+1) % N]
   function startGame(s){
     if (s.players.length < 3) fail('Calen almenys 3 jugadors per començar');
     s.players.forEach(p => Object.assign(p, { alive:true, kills:0, killedBy:null, deathReason:null, diedAt:null, failCount:0, lockUntil:0, deathCode: randDigits(3) }));
@@ -185,7 +376,6 @@ const LocalAPI = (() => {
       s.events.push({ id: evId(), type:'win', killerId: s.winnerId, ts: Date.now() });
     }
   }
-  // ⭐ Mort: A mata B -> objectiu de B passa a A
   function kill(s, k, v, how){
     if (s.status !== 'running') fail('El joc no està en marxa');
     if (!k?.alive || !v?.alive) fail('Jugador no vàlid');
@@ -229,7 +419,6 @@ const LocalAPI = (() => {
     for (let i = s.events.length-1; i >= 0; i--){ t -= (4 + rnd(30)) * 60000; s.events[i].ts = t; const v = byId(s, s.events[i].victimId); if (v) v.diedAt = t; }
   }
 
-  // ---------- API PÚBLICA (mateixos noms/formes que les RPC de Supabase) ----------
   const api = {
     mode: 'local',
     async loginPin(pin){
@@ -313,7 +502,6 @@ const LocalAPI = (() => {
       },
       async wipe(pw){ return tx(s => { checkAdmin(s,pw); Object.assign(s, { status:'setup', winnerId:null, players:[], events:[] }); }); },
       async seedDemo(pw){ return tx(s => { checkAdmin(s,pw); seedDemo(s); }); },
-      // ⭐ Abandonament: el caçador del jugador hereta el seu objectiu (la cadena es re-enllaça)
       async withdraw(pw, id){
         return tx(s => { checkAdmin(s,pw);
           if (s.status !== 'running') fail('El joc no està en marxa');
@@ -324,7 +512,6 @@ const LocalAPI = (() => {
           checkEnd(s);
         });
       },
-      // ⭐ Revertir mort: la víctima torna al cicle just després del seu assassí (si és viu)
       async revert(pw, eventId){
         return tx(s => { checkAdmin(s,pw);
           const e = s.events.find(x => x.id === eventId && !x.reverted && (x.type === 'kill' || x.type === 'withdraw'));
@@ -342,7 +529,6 @@ const LocalAPI = (() => {
         return tx(s => { checkAdmin(s,pw); if (!newPw || newPw.length < 4) fail('Mínim 4 caràcters'); s.adminPassword = newPw; });
       },
     },
-    // Només mode prova: PINs d'exemple a la pantalla d'entrada
     async demoHint(){ return read(s => s.players.filter(p => p.alive).slice(0,4).map(p => ({ name:p.name, pin:p.pin }))); },
     subscribe(cb){ window.addEventListener('storage', e => { if (e.key === LS) cb(); }); },
     _init(){ if (!load()) { const s = empty(); seedDemo(s); save(s); } },
@@ -350,9 +536,10 @@ const LocalAPI = (() => {
   return api;
 })();
 
-const API = window.API || LocalAPI;
+// Per provar el disseny sense tocar Supabase: localStorage.setItem('pastanaga_force_local','1')
+const API = (window.API && localStorage.getItem('pastanaga_force_local') !== '1') ? window.API : LocalAPI;
 const DEMO = API.mode === 'local';
-if (DEMO){ LocalAPI._init(); $('#modeTag').hidden = false; }
+if (DEMO) LocalAPI._init();
 
 /* =====================================================================
    SESSIÓ
@@ -366,12 +553,21 @@ const adminPw = () => sessionStorage.getItem(AK);
 })();
 
 /* =====================================================================
+   ESTRUCTURA FIXA: capçalera, peu i navegació
+   ===================================================================== */
+$('#hbar').innerHTML = `${logoImg()}<div class="htitle"><b>${esc(BRAND.game)}</b><span>${esc(BRAND.place)}</span></div>${DEMO ? '<span class="demo">MODE PROVA</span>' : ''}`;
+$('#footer').innerHTML = `${logoImg()}<b>${esc(BRAND.assoc)}</b>${esc(BRAND.place)} · ${esc(BRAND.game)}<br><a href="#/admin">${ic('settings',14)} Accés organització</a>`;
+const TABS = [['/', 'target', 'El meu objectiu'], ['/stats', 'chart', 'Rànquing'], ['/info', 'book', 'Normes']];
+$('#tabs').innerHTML = TABS.map(([r,i,l]) => `<a href="#${r}" data-r="${r}"><span class="pillbg">${ic(i,21)}</span>${l}</a>`).join('');
+
+/* =====================================================================
    MODAL
    ===================================================================== */
-function modal({ title, html='', confirm='Confirmar', danger=false, onConfirm }){
+function modal({ title, icon='alert', html='', confirm='Confirmar', danger=false, onConfirm }){
   const m = $('#modal');
-  m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><h3>${title}</h3><div>${html}</div><div class="merr"></div>
-    <div class="mbtns"><button class="btn" data-m="cancel">Cancel·la</button><button class="btn ${danger?'danger':'primary'}" data-m="ok">${confirm}</button></div></div>`;
+  m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>
+    <h3><span class="${danger?'bad-t':'acc-t'}">${ic(icon,22)}</span>${title}</h3><div>${html}</div><div class="merr"></div>
+    <div class="mbtns"><button class="btn" data-m="cancel">Cancel·la</button><button class="btn ${danger?'danger':'accent'}" data-m="ok">${confirm}</button></div></div>`;
   m.classList.add('open');
   const close = () => { m.classList.remove('open'); m.innerHTML = ''; };
   const ok = m.querySelector('[data-m=ok]');
@@ -380,31 +576,59 @@ function modal({ title, html='', confirm='Confirmar', danger=false, onConfirm })
     try { await onConfirm(m); close(); render(); }
     catch(err){ m.querySelector('.merr').textContent = err.message; ok.disabled = false; render(); }
   };
-  m.onclick = e => { if (e.target === m || e.target.dataset.m === 'cancel') close(); else if (e.target.dataset.m === 'ok') run(); };
+  m.onclick = e => { const b = e.target.closest('[data-m]'); if (e.target === m || b?.dataset.m === 'cancel') close(); else if (b?.dataset.m === 'ok') run(); };
   m.onkeydown = e => { if (e.key === 'Enter' && !ok.disabled){ e.preventDefault(); run(); } if (e.key === 'Escape') close(); };
   const inp = m.querySelector('input'); setTimeout(() => (inp || ok).focus(), 60);
 }
 
 /* =====================================================================
-   VISTES
+   VISTES — JUGADOR
    ===================================================================== */
-const FAREWELLS = ['Descansa en pau, pastanaga. 🥕🪦','Has lluitat amb honor. La teva llegenda perdura.','El joc continua sense tu… però amb el teu record.','Ara pots fer d\'espectador des de les estadístiques 📊','Una baixa digna. Ningú oblidarà la teva valentia.'];
+const FAREWELLS = ['La muntanya et recordarà. Descansa en pau, pastanaga.','Has lluitat amb honor. La teva llegenda perdura a Gósol.','El joc continua sense tu… però amb el teu record.','Ara pots seguir la partida des del rànquing.','Una baixa digna. Ningú oblidarà la teva valentia.'];
 
 async function viewLogin(msg=''){
   const hint = DEMO ? await API.demoHint() : [];
-  return `<section class="card center">
-    <div style="font-size:56px">🥕</div>
-    <h2>Entra al joc</h2>
-    <p class="muted">Introdueix el teu PIN de 6 xifres o obre l'enllaç personal que t'ha enviat l'organització.</p>
-    <form class="form" data-form="login">
-      <input class="pin" name="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="••••••" required>
-      <button class="btn primary big">Entrar</button>
-    </form>
-    ${msg ? `<p class="bad-t">${esc(msg)}</p>` : ''}
+  return `<section class="login-hero">
+    ${logoImg()}
+    <div class="place">${ic('mountain',14)} ${esc(BRAND.place)}</div>
+    <h1>${esc(BRAND.game)}</h1>
+    <p>Entra amb l'enllaç personal que t'hem enviat o amb el teu PIN de 6 xifres.</p>
   </section>
-  ${hint.length ? `<section class="card small"><div class="label">🧪 Mode prova — PINs d'exemple</div>
-    ${hint.map(h => `<div class="row" style="justify-content:space-between"><span>${esc(h.name)}</span><button class="btn sm" data-act="demopin" data-pin="${h.pin}">${h.pin}</button></div>`).join('')}
-    <p class="muted">Al panell d'admin (contrasenya <code>pastanaga</code>) pots entrar com qualsevol jugador.</p></section>` : ''}`;
+  <section class="card">
+    <form class="form" data-form="login">
+      <label class="eyebrow" for="pin">El teu PIN</label>
+      <input class="pin" id="pin" name="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="••••••" required>
+      ${msg ? `<div class="bad-t small row">${ic('alert',16)} ${esc(msg)}</div>` : ''}
+      <button class="btn accent lg">Entrar ${ic('arrow',18)}</button>
+    </form>
+  </section>
+  ${hint.length ? `<section class="card">
+    <div class="card-h">${ic('flask',18)}<h3>Mode prova</h3></div>
+    <ul class="list">${hint.map(h => `<li class="li"><div class="li-main"><b>${esc(h.name)}</b></div><button class="btn sm soft" data-act="demopin" data-pin="${h.pin}">${h.pin}</button></li>`).join('')}</ul>
+    <p class="muted small" style="margin:12px 0 0">A l'accés d'organització (contrasenya <code>pastanaga</code>) pots entrar com qualsevol jugador.</p></section>` : ''}`;
+}
+
+function targetCard(t){
+  return `<section class="idcard">
+    <div class="idcard-top">
+      <div class="row"><span class="t">${ic('target',16)} El teu objectiu</span><span class="no">Nº ${serial(t.name)}</span></div>
+      <svg class="mnt" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 46V30l40-18 30 12 46-24 40 22 34-10 52 24 38-16 44 20 34-12 42 18V46z" fill="#3A5A40" opacity=".7"/>
+        <path d="M0 46V38l55-14 45 10 60-16 50 18 40-8 60 14 45-10 45 12V46z" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="idcard-body">
+      <div class="avatar">${esc(initials(t.name))}</div>
+      <div class="id-label">Nom i cognoms</div>
+      <div class="id-name">${esc(t.name)}</div>
+      <div class="id-fields">
+        <div><div class="id-label">Casa</div><div class="tag">${ic('home',16)}<span>${esc(t.house)}</span></div></div>
+        <div><div class="id-label">Edat</div><div class="tag">${ic('cake',16)}<span>${t.age != null ? `${t.age} anys` : '—'}</span></div></div>
+      </div>
+      <div class="perf"></div>
+      <div class="idcard-foot">${ic('eyeoff',14)} Informació confidencial · no la comparteixis</div>
+    </div>
+  </section>`;
 }
 
 async function viewPlayer(){
@@ -413,89 +637,138 @@ async function viewPlayer(){
   const d = await API.me(token);
   if (!d){ localStorage.removeItem(TK); return viewLogin('Aquest accés ja no és vàlid.'); }
   const { me, target, killer, winner, status } = d;
-  let html = `<section class="card hero">
-    <div><div class="muted small">Hola,</div><h2>${esc(me.name)}</h2><div class="muted">🏠 ${esc(me.house)}${me.age!=null?` · ${me.age} anys`:''}</div></div>
-    <div style="text-align:right">${status==='setup' ? '<span class="badge wait">⏳ ESPERANT</span>' : me.alive ? '<span class="badge ok">● VIU</span>' : '<span class="badge bad">✖ ELIMINAT</span>'}
-    <div class="muted small" style="margin-top:8px">🔪 ${me.kills} ${me.kills===1?'baixa':'baixes'}</div></div>
+  const pill = status === 'setup' ? `<span class="pill wait">${ic('hourglass',13)} Esperant</span>`
+    : me.alive ? `<span class="pill ok"><span class="dot"></span> Viu</span>` : `<span class="pill bad">${ic('skull',13)} Eliminat</span>`;
+  let html = `<section class="card me">
+    <div class="avatar">${esc(initials(me.name))}</div>
+    <div class="me-info"><b>${esc(me.name)}</b><div class="row small muted" style="gap:6px">${pill} <span>${esc(me.house)}${me.age!=null?` · ${me.age} anys`:''}</span></div></div>
+    <div class="me-kills"><b>${me.kills}</b><span>${me.kills===1?'baixa':'baixes'}</span></div>
   </section>`;
 
   if (status === 'finished' && winner){
-    html += `<section class="card winner"><div class="big">🏆</div>${d.isWinner ? '<h2>HAS GUANYAT!</h2><p>Ets l\'última pastanaga en peu.</p>' : `<h2>${esc(winner.name)}</h2><p class="muted">${esc(winner.house)} ha guanyat el joc</p>`}</section>`;
+    html += `<section class="card winner state"><div class="big-ic">${ic('trophy',32)}</div>
+      ${d.isWinner ? '<h3>Has guanyat!</h3><p class="muted">Ets l\'última pastanaga en peu. Enhorabona!</p>' : `<h3>${esc(winner.name)}</h3><p class="muted">${esc(winner.house)} ha guanyat el joc</p>`}</section>`;
   }
   if (status === 'setup'){
-    html += `<section class="card center"><div style="font-size:40px">⏳</div><h3>El joc encara no ha començat</h3><p class="muted">Quan l'organització faci el sorteig, aquí veuràs el teu objectiu. Torna-hi més tard!</p></section>`;
+    html += `<section class="card state"><div class="big-ic" style="background:var(--sage);color:var(--pine)">${ic('hourglass',30)}</div>
+      <h3>El joc encara no ha començat</h3><p class="muted">Quan l'organització faci el sorteig, aquí apareixerà la fitxa del teu objectiu.</p></section>`;
   } else if (me.alive && status === 'running' && target){
-    html += `<section class="card target"><div class="label">🎯 El teu objectiu</div>
-      <h2>${esc(target.name)}</h2>
-      <div class="chips"><span>🏠 ${esc(target.house)}</span>${target.age!=null?`<span>🎂 ${target.age} anys</span>`:''}</div></section>
-      <div class="actions">
-        <button class="btn primary big" data-act="kill">🔪 He matat el meu objectiu</button>
-        <button class="btn block" data-act="selfdeath">💀 M'han matat</button>
-      </div>
-      <section class="card"><div class="label">🔐 El teu codi de mort</div>
+    html += targetCard(target) + `
+      <button class="btn accent xl" data-act="kill">${ic('sword',22)} He matat el meu objectiu</button>
+      <section class="card" style="margin-top:18px">
+        <div class="card-h">${ic('lock',18)}<h3>El teu codi de mort</h3><span class="sp muted small">toca per veure'l</span></div>
         <div class="codebox blur" data-act="reveal">${esc(me.deathCode)}</div>
-        <p class="muted small">Toca per veure'l. Dona'l <b>només</b> a qui t'hagi matat: el necessita per confirmar la teva baixa.</p></section>`;
+        <p class="muted small" style="margin:10px 0 0">Dona'l <b>només</b> a qui t'hagi eliminat: el necessita per confirmar la teva baixa.</p>
+      </section>
+      <div class="danger-zone">
+        <button class="btn danger-o lg" data-act="selfdeath">${ic('skull',20)} M'han matat</button>
+        <p class="muted small center" style="margin:8px 0 0">Fes-lo servir només si qui t'ha eliminat no pot confirmar-ho.</p>
+      </div>`;
   } else if (!me.alive){
-    const msg = me.deathReason === 'withdraw' ? 'Has abandonat el joc.'
-      : killer ? `T'ha eliminat <b>${esc(killer.name)}</b> <span class="muted">(${esc(killer.house)})</span>${me.diedAt ? ` · ${ago(me.diedAt)}` : ''}.` : 'Has estat eliminat.';
-    html += `<section class="card center"><div style="font-size:48px">🪦</div><h3>${msg}</h3><p class="muted">${FAREWELLS[me.name.length % FAREWELLS.length]}</p>
-      <a class="btn" href="#/stats">📊 Veure estadístiques</a></section>`;
+    const msg = me.deathReason === 'withdraw' ? 'Has abandonat el joc'
+      : killer ? `T'ha eliminat ${esc(killer.name)}` : 'Has estat eliminat';
+    html += `<section class="card state"><div class="big-ic" style="background:var(--red-l);color:var(--red)">${ic('leaf',30)}</div>
+      <h3>${msg}</h3>
+      ${killer && me.deathReason !== 'withdraw' ? `<p class="muted small" style="margin-bottom:10px">${esc(killer.house)}${me.diedAt ? ` · ${ago(me.diedAt)}` : ''}</p>` : ''}
+      <p class="muted">${FAREWELLS[me.name.length % FAREWELLS.length]}</p>
+      <a class="btn soft" href="#/stats" style="margin-top:16px">${ic('chart',18)} Veure el rànquing</a></section>`;
   }
-  html += `<div class="center"><button class="btn sm" data-act="logout">Tancar sessió</button></div>`;
+  html += `<div class="center" style="margin-top:14px"><button class="btn ghost sm" data-act="logout">${ic('logout',15)} Tancar sessió</button></div>`;
   return html;
 }
 
-function feedText(e){
-  const who = p => p ? `<b>${esc(p.name)}</b> <span class="muted">(${esc(p.house)})</span>` : '<b>?</b>';
-  if (e.type === 'kill') return `🔪 ${who(e.killer)} ha eliminat ${who(e.victim)}`;
-  if (e.type === 'withdraw') return `🚪 ${who(e.victim)} s'ha retirat del joc`;
-  if (e.type === 'start') return `🎲 Sorteig fet: comença el joc!`;
-  if (e.type === 'win') return `🏆 ${who(e.killer)} guanya el joc!`;
-  return esc(e.type);
+/* =====================================================================
+   VISTES — ESTADÍSTIQUES
+   ===================================================================== */
+function feedItem(e){
+  const who = p => p ? `<b>${esc(p.name)}</b> <span class="muted">· ${esc(p.house)}</span>` : '<b>?</b>';
+  const [cls, txt] = e.type === 'kill' ? ['kill', `${who(e.killer)} ha eliminat ${who(e.victim)}`]
+    : e.type === 'withdraw' ? ['out', `${who(e.victim)} s'ha retirat del joc`]
+    : e.type === 'start' ? ['start', `<b>Sorteig fet:</b> comença el joc!`]
+    : e.type === 'win' ? ['win', `${who(e.killer)} guanya el joc!`] : ['out', esc(e.type)];
+  return `<li><span class="fdot ${cls}"></span><div class="ft">${txt}</div><div class="fm">${ago(e.ts)}</div></li>`;
 }
 
 async function viewStats(){
   const s = await API.stats();
   const dead = s.total - s.alive, pct = s.total ? Math.round(s.alive / s.total * 100) : 0;
+  const maxAlive = Math.max(1, ...s.houses.map(h => h.total));
+  const statusPill = s.status === 'setup' ? `<span class="pill wait">${ic('hourglass',13)} No ha començat</span>`
+    : s.status === 'finished' ? `<span class="pill acc">${ic('trophy',13)} Acabat</span>` : `<span class="pill ok"><span class="dot"></span> En joc</span>`;
   return `
-  ${s.status === 'finished' && s.winner ? `<section class="card winner"><div class="big">🏆</div><h2>${esc(s.winner.name)}</h2><p class="muted">${esc(s.winner.house)} · guanyador/a</p></section>` : ''}
+  ${s.status === 'finished' && s.winner ? `<section class="card winner state"><div class="big-ic">${ic('trophy',32)}</div><div class="eyebrow">Guanyador/a</div><h3 style="font-size:22px">${esc(s.winner.name)}</h3><p class="muted">${esc(s.winner.house)}</p></section>` : ''}
   <section class="card">
-    <div class="label">Estat global ${s.status==='setup' ? '· el joc no ha començat' : s.status==='finished' ? '· joc acabat' : '· en joc'}</div>
-    <div class="grid3">
-      <div class="stat"><b class="ok-t">${s.alive}</b><span class="small muted">Vius</span></div>
-      <div class="stat"><b class="bad-t">${dead}</b><span class="small muted">Eliminats</span></div>
-      <div class="stat"><b>${s.total}</b><span class="small muted">Total</span></div>
+    <div class="card-h">${ic('users',18)}<h3>Estat de la partida</h3><span class="sp">${statusPill}</span></div>
+    <div class="kpis">
+      <div class="kpi"><b class="ok-t">${s.alive}</b><span>Vius</span></div>
+      <div class="kpi"><b class="bad-t">${dead}</b><span>Eliminats</span></div>
+      <div class="kpi"><b>${s.total}</b><span>Total</span></div>
     </div>
     <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="bar-legend"><span>${pct}% supervivents</span><span>${100-pct}% caiguts</span></div>
   </section>
-  <section class="card"><h3>🔪 Top Killers</h3>
-    ${s.ranking.length ? `<table><thead><tr><th>#</th><th>Jugador</th><th>Edat</th><th class="n">Baixes</th></tr></thead><tbody>
-      ${s.ranking.map((r,i) => `<tr><td class="rank">${i+1}</td><td><b>${esc(r.name)}</b> ${r.alive ? '<span class="pill ok">viu</span>' : '<span class="pill bad">mort</span>'}<div class="small muted">${esc(r.house)}</div></td><td>${r.age ?? '–'}</td><td class="n"><b>${r.kills}</b></td></tr>`).join('')}
-    </tbody></table>` : '<p class="muted">Encara no hi ha cap baixa.</p>'}
+
+  <section class="card">
+    <div class="card-h">${ic('trophy',18)}<h3>Top Killers</h3></div>
+    ${s.ranking.length ? `<ul class="list">${s.ranking.map((r,i) => `<li class="li">
+        <span class="rank ${i<3 ? 'r'+(i+1) : ''}">${i+1}</span>
+        <div class="li-main"><b>${esc(r.name)}</b><span>${esc(r.house)}${r.age!=null?` · ${r.age} anys`:''} · ${r.alive ? '<span class="ok-t">viu</span>' : '<span class="bad-t">eliminat</span>'}</span></div>
+        <div class="score"><b>${r.kills}</b><span>${r.kills===1?'baixa':'baixes'}</span></div></li>`).join('')}</ul>`
+      : '<p class="muted" style="margin:0">Encara no hi ha cap baixa. La calma abans de la tempesta…</p>'}
   </section>
-  <section class="card"><h3>🏠 Per cases</h3>
-    <table><thead><tr><th>Casa</th><th class="n">Vius</th><th class="n">Morts</th><th class="n">Baixes fetes</th></tr></thead><tbody>
-      ${s.houses.map(h => `<tr><td><b>${esc(h.house)}</b></td><td class="n ok-t">${h.alive}</td><td class="n bad-t">${h.total - h.alive}</td><td class="n">${h.kills}</td></tr>`).join('')}
-    </tbody></table>
+
+  <section class="card">
+    <div class="card-h">${ic('home',18)}<h3>Per cases</h3></div>
+    ${s.houses.length ? `<ul class="list">${s.houses.map(h => `<li class="li"><div class="li-main">
+        <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${esc(h.house)}</b><span class="small"><span class="ok-t"><b style="display:inline">${h.alive}</b></span><span class="muted">/${h.total} vius · ${h.kills} ${ic('sword',12)}</span></span></div>
+        <div class="hbar-mini"><i style="width:${Math.round(h.alive/maxAlive*100)}%"></i></div></div></li>`).join('')}</ul>` : '<p class="muted" style="margin:0">Encara no hi ha jugadors.</p>'}
   </section>
-  <section class="card"><h3>📰 Activitat recent</h3>
-    ${s.feed.length ? `<ul class="feed">${s.feed.map(e => `<li>${feedText(e)}<div class="small muted">${ago(e.ts)}</div></li>`).join('')}</ul>` : '<p class="muted">Sense activitat.</p>'}
+
+  <section class="card">
+    <div class="card-h">${ic('activity',18)}<h3>Activitat recent</h3></div>
+    ${s.feed.length ? `<ul class="feed">${s.feed.map(feedItem).join('')}</ul>` : '<p class="muted" style="margin:0">Sense activitat.</p>'}
   </section>`;
 }
 
+/* =====================================================================
+   VISTES — NORMES / INFO  (edita el text d'aquestes normes lliurement)
+   ===================================================================== */
+const RULES = [
+  ['target', 'Un objectiu, un cercle', 'Cada jugador té un únic objectiu i tothom és l\'objectiu d\'algú. Tots formeu un sol cercle tancat.'],
+  ['carrot', 'Com s\'elimina', 'Toca la teva víctima amb una pastanaga sense que ho vegi ningú més. Si algú ho veu, no compta. Es pot eliminar a qualsevol hora del dia.'],
+  ['sword', 'Has eliminat el teu objectiu?', 'Demana-li el seu codi de mort de 3 xifres i introdueix-lo a «He matat el meu objectiu». Heretaràs el seu objectiu a l\'instant.'],
+  ['lock', 'T\'han eliminat?', 'Dona el teu codi de mort a qui t\'ha eliminat. Si no pot confirmar-ho, prem «M\'han matat».'],
+  ['eyeoff', 'Secret absolut', 'No ensenyis la teva pantalla ni comparteixis el teu enllaç o PIN. El teu objectiu és només teu.'],
+  ['shield', 'Joc net', 'Qualsevol disputa la resol l\'organització, que pot revertir baixes fetes per error.'],
+  ['trophy', 'Qui guanya', 'L\'última persona que quedi viva. El rànquing premia també qui faci més baixes.'],
+];
+function viewInfo(){
+  return `<section class="login-hero" style="padding-top:12px">
+      <div class="place">${ic('mountain',14)} ${esc(BRAND.place)}</div>
+      <h1 style="font-size:24px">Normes del joc</h1>
+      <p>Llegeix-les abans de començar. Bon joc i molta astúcia!</p>
+    </section>
+    <section class="card"><ul class="rules">${RULES.map(([i,t,p]) => `<li class="rule"><span class="ri">${ic(i,20)}</span><div><b>${t}</b><p>${p}</p></div></li>`).join('')}</ul></section>`;
+}
+
+/* =====================================================================
+   VISTES — ADMIN
+   ===================================================================== */
 let adminState = null, showTargets = false;
 function viewAdminLogin(msg=''){
-  return `<section class="card"><h2>🛠️ Administració</h2>
-    <form class="form" data-form="adminlogin"><input type="password" name="pw" placeholder="Contrasenya d'admin" autocomplete="current-password" required>
-    <button class="btn primary big">Entrar</button></form>
-    ${msg ? `<p class="bad-t">${esc(msg)}</p>` : ''}
-    ${DEMO ? '<p class="muted small">Mode prova: la contrasenya és <code>pastanaga</code>.</p>' : ''}</section>`;
+  return `<section class="login-hero" style="padding-top:12px">${logoImg()}<h1 style="font-size:24px">Accés organització</h1><p>Panell per gestionar jugadors i partida.</p></section>
+    <section class="card"><form class="form" data-form="adminlogin">
+      <label class="eyebrow" for="apw">Contrasenya</label>
+      <input type="password" id="apw" name="pw" autocomplete="current-password" required>
+      ${msg ? `<div class="bad-t small row">${ic('alert',16)} ${esc(msg)}</div>` : ''}
+      <button class="btn primary lg">${ic('key',18)} Entrar</button></form>
+    ${DEMO ? '<p class="muted small" style="margin:12px 0 0">Mode prova: la contrasenya és <code>pastanaga</code>.</p>' : ''}</section>`;
 }
 function evAdminText(e){
-  if (e.type === 'kill') return `🔪 <b>${esc(e.killerName||'?')}</b> ha eliminat <b>${esc(e.victimName||'?')}</b>${e.how==='self' ? ' <span class="muted small">(declarat per la víctima)</span>' : ''}`;
-  if (e.type === 'withdraw') return `🚪 <b>${esc(e.victimName||'?')}</b> s'ha retirat`;
-  if (e.type === 'start') return '🎲 Sorteig fet — comença el joc';
-  if (e.type === 'win') return `🏆 <b>${esc(e.killerName||'?')}</b> guanya el joc`;
+  if (e.type === 'kill') return `<b>${esc(e.killerName||'?')}</b> ha eliminat <b>${esc(e.victimName||'?')}</b>${e.how==='self' ? ' <span class="muted small">(declarat per la víctima)</span>' : ''}`;
+  if (e.type === 'withdraw') return `<b>${esc(e.victimName||'?')}</b> s'ha retirat`;
+  if (e.type === 'start') return 'Sorteig fet — comença el joc';
+  if (e.type === 'win') return `<b>${esc(e.killerName||'?')}</b> guanya el joc`;
   return esc(e.type);
 }
 async function viewAdmin(){
@@ -506,21 +779,22 @@ async function viewAdmin(){
   const st = adminState, ps = st.players;
   const nAlive = ps.filter(p => p.alive).length;
   const houses = [...new Set(ps.map(p => p.house))];
-  const statusTxt = { setup:'<span class="badge wait">⏳ Preparació</span>', running:'<span class="badge ok">▶ En joc</span>', finished:'<span class="badge bad">🏁 Acabat</span>' }[st.status];
+  const statusPill = { setup:`<span class="pill wait">${ic('hourglass',13)} Preparació</span>`, running:'<span class="pill ok"><span class="dot"></span> En joc</span>', finished:`<span class="pill acc">${ic('trophy',13)} Acabat</span>` }[st.status];
   return `
   <section class="card">
-    <div class="row" style="justify-content:space-between"><h2>🛠️ Panell d'admin</h2>${statusTxt}</div>
-    <p class="muted">${ps.length}/200 jugadors · ${nAlive} vius</p>
-    ${st.status !== 'setup' ? `<p class="${st.cycle.ok ? 'ok-t' : 'bad-t'}">${st.cycle.ok ? '✅' : '❌'} ${esc(st.cycle.msg)}</p>` : ''}
+    <div class="card-h">${ic('settings',20)}<h2 style="font-size:20px">Panell d'organització</h2><span class="sp">${statusPill}</span></div>
+    <p class="muted" style="margin:0">${ps.length}/200 jugadors · ${nAlive} vius</p>
+    ${st.status !== 'setup' ? `<div class="cycle ${st.cycle.ok ? 'ok' : 'bad'}">${ic(st.cycle.ok ? 'check' : 'alert',18)} ${esc(st.cycle.msg)}</div>` : '<div class="sep"></div>'}
     <div class="row">
-      <button class="btn primary" data-act="start">🎲 ${st.status === 'setup' ? 'Sortejar objectius i començar' : 'Tornar a sortejar (reinicia)'}</button>
-      ${st.status !== 'setup' ? '<button class="btn" data-act="reset">↺ Reiniciar joc</button>' : ''}
-      ${DEMO ? '<button class="btn" data-act="seed">🧪 Carregar dades de prova</button>' : ''}
-      <button class="btn danger" data-act="wipe">🗑 Esborrar-ho tot</button>
+      <button class="btn accent" data-act="start">${ic('shuffle',18)} ${st.status === 'setup' ? 'Sortejar objectius i començar' : 'Tornar a sortejar'}</button>
+      ${st.status !== 'setup' ? `<button class="btn" data-act="reset">${ic('rotate',18)} Reiniciar joc</button>` : ''}
+      ${DEMO ? `<button class="btn soft" data-act="seed">${ic('flask',18)} Dades de prova</button>` : ''}
+      <button class="btn danger-o" data-act="wipe">${ic('trash',18)} Esborrar-ho tot</button>
     </div>
   </section>
 
-  <section class="card"><h3>➕ Afegir jugador</h3>
+  <section class="card">
+    <div class="card-h">${ic('plus',18)}<h3>Afegir jugador</h3></div>
     <form class="form3" data-form="add">
       <input name="name" placeholder="Nom i cognoms" required>
       <input name="house" placeholder="Casa / Grup" list="houses">
@@ -528,41 +802,47 @@ async function viewAdmin(){
       <button class="btn primary">Afegir</button>
     </form>
     <datalist id="houses">${houses.map(h => `<option value="${esc(h)}">`).join('')}</datalist>
-    ${st.status === 'running' ? '<p class="muted small">El joc està en marxa: el nou jugador s\'inserirà al cicle en una posició aleatòria.</p>' : ''}
-    <details style="margin-top:12px"><summary>📋 Importació massiva (enganxa des d'Excel / CSV)</summary>
+    ${st.status === 'running' ? '<p class="muted small" style="margin:10px 0 0">El joc està en marxa: el nou jugador s\'inserirà al cercle en una posició aleatòria.</p>' : ''}
+    <div class="sep"></div>
+    <details><summary>${ic('upload',18)} Importació massiva (Excel / CSV)</summary>
       <p class="muted small">Una línia per jugador: <code>Nom, Casa, Edat</code> o <code>Nom; Cognoms; Casa; Edat</code>. Separadors: tabulador (Excel), coma o punt i coma.</p>
       <form class="form" data-form="bulk"><textarea name="text" placeholder="Anna Puig Soler	Casa Roja	15&#10;Pere Vila	Casa Blava	17"></textarea><button class="btn primary">Importar</button></form>
     </details>
   </section>
 
   <section class="card ${showTargets ? 'show-targets' : ''}" id="plist">
-    <div class="row" style="justify-content:space-between"><h3>👥 Jugadors i credencials</h3>
-      <div class="row"><button class="btn sm" data-act="toggletargets">${showTargets ? '🙈 Amagar objectius' : '👁 Veure objectius'}</button><button class="btn sm" data-act="csv">⬇ CSV credencials</button></div></div>
-    <input id="search" placeholder="🔎 Cerca per nom, casa o PIN" style="margin:8px 0">
+    <div class="card-h">${ic('users',18)}<h3>Jugadors i credencials</h3></div>
+    <div class="row" style="margin-bottom:10px">
+      <button class="btn sm" data-act="toggletargets">${ic(showTargets ? 'eyeoff' : 'eye',15)} <span>${showTargets ? 'Amagar objectius' : 'Veure objectius'}</span></button>
+      <button class="btn sm" data-act="csv">${ic('download',15)} CSV credencials</button>
+    </div>
+    <input id="search" placeholder="Cerca per nom, casa o PIN">
     ${ps.length ? ps.map(p => `<div class="prow" data-s="${esc((p.name+' '+p.house+' '+p.pin).toLowerCase())}">
       <div class="prow-main">
-        <div><b>${esc(p.name)}</b> ${st.status==='setup' ? '' : p.alive ? '<span class="pill ok">viu</span>' : `<span class="pill bad">${p.deathReason==='withdraw' ? 'retirat' : 'mort'}</span>`}</div>
-        <div class="muted small">${esc(p.house)} · ${p.age ?? '?'} anys · 🔪 ${p.kills} · PIN <code>${p.pin}</code> · codi mort <code>${esc(p.deathCode)}</code></div>
-        <div class="muted small tgt">🎯 ${esc(p.targetName || '—')}${p.killerName ? ` · ☠️ per ${esc(p.killerName)}` : ''}</div>
+        <div class="row" style="gap:8px"><b>${esc(p.name)}</b> ${st.status==='setup' ? '' : p.alive ? '<span class="pill ok">viu</span>' : `<span class="pill bad">${p.deathReason==='withdraw' ? 'retirat' : 'eliminat'}</span>`}</div>
+        <div class="muted small">${esc(p.house)} · ${p.age ?? '?'} anys · ${p.kills} baixes · PIN <code>${p.pin}</code> · codi <code>${esc(p.deathCode)}</code></div>
+        <div class="muted small tgt row" style="gap:6px">${ic('target',14)} ${esc(p.targetName || '—')}${p.killerName ? ` · eliminat per ${esc(p.killerName)}` : ''}</div>
       </div>
       <div class="prow-btns">
-        <button class="btn sm" data-act="copylink" data-id="${p.id}">🔗 Enllaç</button>
-        <button class="btn sm" data-act="copymsg" data-id="${p.id}">💬 Missatge</button>
-        <a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(waMsg(p))}">🟢 WhatsApp</a>
-        ${DEMO ? `<button class="btn sm" data-act="impersonate" data-id="${p.id}">👤 Entrar com</button>` : ''}
-        ${st.status === 'running' && p.alive ? `<button class="btn sm danger" data-act="withdraw" data-id="${p.id}">🚪 Retirar</button>` : ''}
-        ${st.status !== 'running' ? `<button class="btn sm danger" data-act="del" data-id="${p.id}">🗑</button>` : ''}
+        <button class="btn sm" data-act="copylink" data-id="${p.id}">${ic('link',15)} Enllaç</button>
+        <button class="btn sm" data-act="copymsg" data-id="${p.id}">${ic('message',15)} Missatge</button>
+        <a class="btn sm soft" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(waMsg(p))}">${ic('send',15)} WhatsApp</a>
+        ${DEMO ? `<button class="btn sm" data-act="impersonate" data-id="${p.id}">${ic('user',15)} Entrar com</button>` : ''}
+        ${st.status === 'running' && p.alive ? `<button class="btn sm danger-o" data-act="withdraw" data-id="${p.id}">${ic('door',15)} Retirar</button>` : ''}
+        ${st.status !== 'running' ? `<button class="btn sm danger-o" data-act="del" data-id="${p.id}" aria-label="Esborrar">${ic('trash',15)}</button>` : ''}
       </div></div>`).join('') : '<p class="muted">Encara no hi ha jugadors.</p>'}
   </section>
 
-  <section class="card"><h3>🧾 Historial i eines de rescat</h3>
+  <section class="card">
+    <div class="card-h">${ic('history',18)}<h3>Historial i eines de rescat</h3></div>
     ${st.events.length ? st.events.map(e => `<div class="ev ${e.reverted ? 'rev' : ''}"><div>${evAdminText(e)}<div class="small muted">${ago(e.ts)}</div></div>
-      ${!e.reverted && (e.type === 'kill' || e.type === 'withdraw') && !e.victimAlive ? `<button class="btn sm" data-act="revert" data-id="${e.id}">↩ Revertir</button>` : ''}</div>`).join('') : '<p class="muted">Sense esdeveniments.</p>'}
+      ${!e.reverted && (e.type === 'kill' || e.type === 'withdraw') && !e.victimAlive ? `<button class="btn sm" data-act="revert" data-id="${e.id}">${ic('rotate',15)} Revertir</button>` : ''}</div>`).join('') : '<p class="muted" style="margin:0">Sense esdeveniments.</p>'}
   </section>
 
-  <section class="card"><h3>🔑 Seguretat</h3>
+  <section class="card">
+    <div class="card-h">${ic('key',18)}<h3>Seguretat</h3></div>
     <form class="form" data-form="setpw"><input type="password" name="pw" placeholder="Nova contrasenya d'admin" autocomplete="new-password" required><button class="btn">Canviar contrasenya</button></form>
-    <div style="margin-top:10px"><button class="btn sm" data-act="adminlogout">Sortir de l'admin</button></div>
+    <div style="margin-top:10px"><button class="btn ghost sm" data-act="adminlogout">${ic('logout',15)} Sortir de l'organització</button></div>
   </section>`;
 }
 
@@ -571,56 +851,55 @@ async function viewAdmin(){
    ===================================================================== */
 const baseUrl = () => location.href.split(/[?#]/)[0];
 const linkFor = p => `${baseUrl()}?token=${encodeURIComponent(p.token)}`;
-const waMsg = p => `🥕 *Joc de la Pastanaga*\nHola ${p.name}! Aquest és el teu accés personal (no el comparteixis amb ningú):\n${linkFor(p)}\n\nPIN alternatiu: ${p.pin}`;
+const waMsg = p => `🥕 *${BRAND.game}* · ${BRAND.place}\nHola ${p.name}! Aquest és el teu accés personal (no el comparteixis amb ningú):\n${linkFor(p)}\n\nPIN alternatiu: ${p.pin}`;
 const playerById = id => adminState?.players.find(p => p.id === id);
 
 /* =====================================================================
    ACCIONS
    ===================================================================== */
-const failLock = { n:0 };
 const actions = {
   reveal: el => el.classList.toggle('blur'),
   logout: () => { localStorage.removeItem(TK); render(); },
-  demopin: async el => { try { localStorage.setItem(TK, await API.loginPin(el.dataset.pin)); render(); } catch(e){ toast(e.message, true); } },
+  demopin: async el => { try { localStorage.setItem(TK, await API.loginPin(el.dataset.pin)); location.hash = '#/'; render(); } catch(e){ toast(e.message, true); } },
   kill: () => modal({
-    title: '🔪 Confirmar eliminació',
+    title: 'Confirmar eliminació', icon: 'sword',
     html: `<p>Demana a la teva víctima el seu <b>codi de mort de 3 xifres</b> (el té a la seva pantalla) i introdueix-lo:</p>
       <input class="pin" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="•••" id="killcode">`,
-    confirm: 'Confirmar mort',
+    confirm: 'Confirmar',
     onConfirm: async m => {
       const code = m.querySelector('#killcode').value;
       if (!/^\d{3}$/.test(code)) throw new Error('El codi ha de tenir 3 xifres');
       await API.kill(getToken(), code);
-      toast('🎯 Baixa confirmada! Aquí tens el teu nou objectiu.');
+      toast('Baixa confirmada! Aquí tens el teu nou objectiu.');
     } }),
   selfdeath: () => modal({
-    title: "💀 M'han matat",
+    title: "M'han matat", icon: 'skull',
     html: '<p>Segur que vols declarar-te <b>eliminat</b>? La baixa s\'atribuirà a qui et perseguia i el teu objectiu passarà a ser seu.</p><p class="bad-t small">Aquesta acció no es pot desfer (només l\'organització pot revertir-la).</p>',
     confirm: 'Sí, estic mort', danger: true,
     onConfirm: async () => { await API.selfDeath(getToken()); } }),
   start: () => modal({
-    title: '🎲 Sortejar objectius',
+    title: 'Sortejar objectius', icon: 'shuffle',
     html: adminState.status === 'setup'
       ? `<p>Es barrejaran els <b>${adminState.players.length}</b> jugadors i es crearà un únic cercle tancat. Els jugadors veuran el seu objectiu immediatament.</p>`
       : '<p class="bad-t">Atenció: el joc ja ha començat. Tornar a sortejar <b>reviu tothom, esborra baixes i historial</b> i crea objectius nous.</p>',
     confirm: 'Sortejar', danger: adminState.status !== 'setup',
-    onConfirm: async () => { await API.admin.start(adminPw()); toast('🎲 Objectius assignats!'); } }),
-  reset: () => modal({ title:'↺ Reiniciar joc', html:'<p>Tots els jugadors tornaran a estar vius, sense objectius ni baixes. Els jugadors i els seus PINs es mantenen.</p>', confirm:'Reiniciar', danger:true,
+    onConfirm: async () => { await API.admin.start(adminPw()); toast('Objectius assignats!'); } }),
+  reset: () => modal({ title:'Reiniciar joc', icon:'rotate', html:'<p>Tots els jugadors tornaran a estar vius, sense objectius ni baixes. Els jugadors i els seus PINs es mantenen.</p>', confirm:'Reiniciar', danger:true,
     onConfirm: async () => { await API.admin.reset(adminPw()); } }),
-  wipe: () => modal({ title:'🗑 Esborrar-ho tot', html:'<p>S\'eliminaran <b>tots els jugadors</b>, PINs i historial. No es pot desfer.</p><p>Escriu <b>ESBORRAR</b> per confirmar:</p><input id="wipeok">', confirm:'Esborrar', danger:true,
+  wipe: () => modal({ title:'Esborrar-ho tot', icon:'trash', html:'<p>S\'eliminaran <b>tots els jugadors</b>, PINs i historial. No es pot desfer.</p><p>Escriu <b>ESBORRAR</b> per confirmar:</p><input id="wipeok">', confirm:'Esborrar', danger:true,
     onConfirm: async m => { if (m.querySelector('#wipeok').value.trim().toUpperCase() !== 'ESBORRAR') throw new Error('Escriu ESBORRAR'); await API.admin.wipe(adminPw()); } }),
-  seed: () => modal({ title:'🧪 Dades de prova', html:'<p>Substitueix tot per 30 jugadors ficticis amb el joc començat i algunes baixes.</p>', confirm:'Carregar', danger:true,
+  seed: () => modal({ title:'Dades de prova', icon:'flask', html:'<p>Substitueix tot per 30 jugadors ficticis amb el joc començat i algunes baixes.</p>', confirm:'Carregar', danger:true,
     onConfirm: async () => { await API.admin.seedDemo(adminPw()); } }),
-  toggletargets: el => { showTargets = !showTargets; $('#plist').classList.toggle('show-targets', showTargets); el.textContent = showTargets ? '🙈 Amagar objectius' : '👁 Veure objectius'; },
+  toggletargets: el => { showTargets = !showTargets; $('#plist').classList.toggle('show-targets', showTargets); el.innerHTML = `${ic(showTargets ? 'eyeoff' : 'eye',15)} <span>${showTargets ? 'Amagar objectius' : 'Veure objectius'}</span>`; },
   copylink: el => copy(linkFor(playerById(el.dataset.id))),
   copymsg: el => copy(waMsg(playerById(el.dataset.id))),
   impersonate: el => { localStorage.setItem(TK, playerById(el.dataset.id).token); location.hash = '#/'; render(); },
-  withdraw: el => { const p = playerById(el.dataset.id); modal({ title:'🚪 Retirar jugador', html:`<p><b>${esc(p.name)}</b> quedarà fora del joc. Qui el perseguia heretarà el seu objectiu automàticament.</p>`, confirm:'Retirar', danger:true,
+  withdraw: el => { const p = playerById(el.dataset.id); modal({ title:'Retirar jugador', icon:'door', html:`<p><b>${esc(p.name)}</b> quedarà fora del joc. Qui el perseguia heretarà el seu objectiu automàticament.</p>`, confirm:'Retirar', danger:true,
     onConfirm: async () => { await API.admin.withdraw(adminPw(), p.id); } }); },
-  del: el => { const p = playerById(el.dataset.id); modal({ title:'🗑 Esborrar jugador', html:`<p>Esborrar <b>${esc(p.name)}</b>? El seu enllaç i PIN deixaran de funcionar.</p>`, confirm:'Esborrar', danger:true,
+  del: el => { const p = playerById(el.dataset.id); modal({ title:'Esborrar jugador', icon:'trash', html:`<p>Esborrar <b>${esc(p.name)}</b>? El seu enllaç i PIN deixaran de funcionar.</p>`, confirm:'Esborrar', danger:true,
     onConfirm: async () => { await API.admin.deletePlayer(adminPw(), p.id); } }); },
-  revert: el => modal({ title:'↩ Revertir', html:'<p>El jugador tornarà a estar viu i es reinserirà al cercle just després del seu assassí (que perdrà la baixa). El cicle únic es manté.</p>', confirm:'Revertir',
-    onConfirm: async () => { await API.admin.revert(adminPw(), isNaN(+el.dataset.id) ? el.dataset.id : +el.dataset.id); toast('↩ Revertit'); } }),
+  revert: el => modal({ title:'Revertir', icon:'rotate', html:'<p>El jugador tornarà a estar viu i es reinserirà al cercle just després del seu assassí (que perdrà la baixa). El cicle únic es manté.</p>', confirm:'Revertir',
+    onConfirm: async () => { await API.admin.revert(adminPw(), isNaN(+el.dataset.id) ? el.dataset.id : +el.dataset.id); toast('Revertit'); } }),
   csv: () => {
     const rows = [['Nom','Casa','Edat','PIN','Enllaç'], ...adminState.players.map(p => [p.name, p.house, p.age ?? '', p.pin, linkFor(p)])];
     const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n');
@@ -633,7 +912,7 @@ function parseBulk(text){
   const out = [];
   text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(line => {
     const c = line.split(/\t|;|,/).map(x => x.trim());
-    if (/^nom\b|^name\b/i.test(c[0])) return; // capçalera
+    if (/^nom\b|^name\b/i.test(c[0])) return;
     if (c.length >= 4 && /^\d+$/.test(c[3])) out.push({ name:`${c[0]} ${c[1]}`.trim(), house:c[2], age:c[3] });
     else out.push({ name:c[0], house:c[1] || '', age:c[2] || '' });
   });
@@ -644,14 +923,14 @@ const forms = {
   login: async f => { try { localStorage.setItem(TK, await API.loginPin(f.pin.value)); render(); } catch(e){ $('#app').innerHTML = await viewLogin(e.message); } },
   adminlogin: async f => { try { await API.admin.login(f.pw.value); sessionStorage.setItem(AK, f.pw.value); render(); } catch(e){ $('#app').innerHTML = viewAdminLogin(e.message); } },
   add: async f => {
-    try { await API.admin.addPlayers(adminPw(), [{ name:f.name.value, house:f.house.value, age:f.age.value }]); toast(`✅ ${f.name.value} afegit`); await render(); $('[data-form=add] [name=name]')?.focus(); }
+    try { await API.admin.addPlayers(adminPw(), [{ name:f.name.value, house:f.house.value, age:f.age.value }]); toast(`${f.name.value} afegit`); await render(); $('[data-form=add] [name=name]')?.focus(); }
     catch(e){ toast(e.message, true); }
   },
   bulk: async f => {
     const list = parseBulk(f.text.value); if (!list.length) return toast('No s\'ha trobat cap jugador', true);
-    try { const n = await API.admin.addPlayers(adminPw(), list); toast(`✅ ${n} jugadors importats`); render(); } catch(e){ toast(e.message, true); }
+    try { const n = await API.admin.addPlayers(adminPw(), list); toast(`${n} jugadors importats`); render(); } catch(e){ toast(e.message, true); }
   },
-  setpw: async f => { try { await API.admin.setPassword(adminPw(), f.pw.value); sessionStorage.setItem(AK, f.pw.value); toast('🔑 Contrasenya canviada'); f.reset(); } catch(e){ toast(e.message, true); } },
+  setpw: async f => { try { await API.admin.setPassword(adminPw(), f.pw.value); sessionStorage.setItem(AK, f.pw.value); toast('Contrasenya canviada'); f.reset(); } catch(e){ toast(e.message, true); } },
 };
 
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el && actions[el.dataset.act]){ e.preventDefault(); actions[el.dataset.act](el); } });
@@ -673,13 +952,14 @@ async function render(){
     const app = $('#app');
     app.className = r === '/admin' ? 'wide' : '';
     const q = $('#search')?.value;
-    app.innerHTML = r === '/stats' ? await viewStats() : r === '/admin' ? await viewAdmin() : await viewPlayer();
+    app.innerHTML = r === '/stats' ? await viewStats() : r === '/info' ? viewInfo() : r === '/admin' ? await viewAdmin() : await viewPlayer();
+    // El peu amb logo es mostra a totes les pantalles menys al login (que ja el té gran)
+    $('#footer').style.display = app.querySelector('.login-hero .logo') ? 'none' : '';
     if (q && $('#search')){ $('#search').value = q; $('#search').dispatchEvent(new Event('input', { bubbles:true })); }
   } catch(e){ console.error(e); toast(e.message, true); }
   finally { rendering = false; }
 }
-window.addEventListener('hashchange', render);
-// Temps real: un altre dispositiu/pestanya canvia dades -> refresquem (si no s'està escrivint)
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0,0); });
 const softRefresh = () => { const a = document.activeElement; if (!$('#modal').classList.contains('open') && !(a && /INPUT|TEXTAREA/.test(a.tagName))) render(); };
 API.subscribe?.(softRefresh);
 setInterval(() => { if (route() !== '/admin') softRefresh(); }, 30000);
